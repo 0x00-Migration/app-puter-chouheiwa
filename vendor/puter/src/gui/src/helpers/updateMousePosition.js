@@ -1,0 +1,61 @@
+/*
+ * Copyright (C) 2024-present Puter Technologies Inc.
+ *
+ * This file is part of Puter.
+ *
+ * Puter is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+const update_mouse_position = function (x, y) {
+    window.mouseX = x;
+    window.mouseY = y;
+
+    // mouseover_window
+    var windows = document.getElementsByClassName('window');
+    let active_win;
+    if ( windows.length > 0 ) {
+        let highest_window_zindex = 0;
+        for ( let i = 0; i < windows.length; i++ ) {
+            const rect = windows[i].getBoundingClientRect();
+            if ( window.mouseX > rect.x && window.mouseX < (rect.x + rect.width) && window.mouseY > rect.y && window.mouseY < (rect.y + rect.height) ) {
+                if ( parseInt($(windows[i]).css('z-index')) >= highest_window_zindex ) {
+                    active_win = windows[i];
+                    highest_window_zindex = parseInt($(windows[i]).css('z-index'));
+                }
+            }
+        }
+    }
+    window.mouseover_window = active_win;
+
+    // mouseover_item_container
+    var item_containers = document.getElementsByClassName('item-container');
+    let active_ic;
+    if ( item_containers.length > 0 ) {
+        let highest_window_zindex = 0;
+        for ( let i = 0; i < item_containers.length; i++ ) {
+            const rect = item_containers[i].getBoundingClientRect();
+            if ( window.mouseX > rect.x && window.mouseX < (rect.x + rect.width) && window.mouseY > rect.y && window.mouseY < (rect.y + rect.height) ) {
+                let active_container_zindex = parseInt($(item_containers[i]).closest('.window').css('z-index'));
+                if ( !isNaN(active_container_zindex) && active_container_zindex >= highest_window_zindex ) {
+                    active_ic = item_containers[i];
+                    highest_window_zindex = active_container_zindex;
+                }
+            }
+        }
+    }
+    window.mouseover_item_container = active_ic;
+
+};
+
+export default update_mouse_position;

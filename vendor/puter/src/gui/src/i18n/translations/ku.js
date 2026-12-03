@@ -1,0 +1,376 @@
+/*
+ * Copyright (C) 2024-present Puter Technologies Inc.
+ *
+ * This file is part of Puter.
+ *
+ * Puter is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+const ku = {
+    name: 'کوردی',
+    english_name: 'Kurdish',
+    code: 'ku',
+    dictionary: {
+        about: 'دەربارە',
+        account: 'هەژمار',
+        account_password: 'وشەی تێپەڕی هەژمارەکەت پشتڕاست بکەوە',
+        access_granted_to: 'ڕێگەپێدان درا بۆ',
+        add_another_account: 'زیادکردنی هەژمارێکی تر',
+        all_fields_required: 'هەموو بوارەکان پێویستە.',
+        allow: 'ڕێگەدان',
+        ascending: 'سەرووەی',
+        associated_websites: 'وێبسایتەکان پەیوەندیدار',
+        cancel: 'ڕەتکردنەوە',
+        change_email: 'گۆڕینی ئیمەیل',
+        change_language: 'گۆڕینی زمان',
+        change_password: 'گۆڕینی وشەی تێپەڕ',
+        change_username: 'گۆڕینی ناوی بەکارهێنەر',
+        close: 'داخستن',
+        close_all_windows_and_log_out: 'داخستن و چوونە دەرەوە',
+        confirm: 'پشتڕاستکردنەوە',
+        confirm_account_for_free_referral_storage_c2a:
+      'هەژمارێک دروست بکە و پەیوەندیدانی ئیمەیلەکەت پشتڕاست بکە بۆ وەرگرتنی 1 گیگابایت بەرەوپێشەوە. هاوڕێتیش 1 گیگابایت بەرەوپێشەوە دەبێت.',
+        confirm_code_generic_incorrect: 'کۆدی هەڵە.',
+        confirm_code_generic_too_many_requests:
+      'داواکاریی زۆر. تکایە چەند خولەکێک چاوەڕوانبە.',
+        confirm_code_2fa_instruction: 'کۆدی 6 ژمارەیە بنووسە لە ئەپەکەت.',
+        confirm_delete_multiple_items:
+      'دڵنیایت کە ئەتەوێت ئەم بابەتانە هەمی نابود بکەیتەوە؟',
+        confirm_delete_single_item: 'ئەتەوێت ئەم بابەتە نابود بکەیتەوە؟',
+        confirm_open_apps_log_out:
+      'هەبوونەوەی ئەپەکان. دڵنیایت کە ئەتەوێت چوونە دەرەوە؟',
+        confirm_new_password: 'پشتڕاستکردنەوەی وشەی تێپەڕی نوێ',
+        confirm_delete_user:
+      'دڵنیایت کە ئەتەوێت هەژمارەکەت نابود بکەیتەوە؟ هەموو فایلەکان و زانیاریەکانت هەمیشە نابود دەکرێنەوە. ئەم کارە ناتوانرێت وەک خواردنەوە.',
+        confirm_delete_user_title: 'نابودکردنی هەژمار؟',
+        confirm_session_revoke: 'دڵنیایت کە ئەتەوێت ئەم دانیشتنە ڕەت بکەیتەوە؟',
+        confirm_your_email_address: 'پشتڕاستکردنەوەی ناونیشانی ئیمەیلەکەت',
+        contact_us: 'پەیوەندی پێوە بکە',
+        continue: 'بەردەوامبوون',
+        copy: 'کۆپی',
+        copy_link: 'کۆپی کردنەوەی بەستەر',
+        copying: 'کۆپی کردنەوە',
+        copying_file: 'کۆپی کردنەوەی %%',
+        create_account: 'دروستکردنی هەژمار',
+        create_free_account: 'دروستکردنی هەژماری ئازاد',
+        create_shortcut: 'دروستکردنی شارتی',
+        credits: 'بڕگەکان',
+        current_password: 'وشەی تێپەڕی ئێستا',
+        cut: 'برین',
+        close_all: 'داخستنەوەی هەموو',
+        created: 'دروستکراو',
+        date_modified: 'بەرواری گۆڕاوە',
+        delete: 'سڕینەوە',
+        delete_account: 'سڕینەوەی هەژمار',
+        delete_permanently: 'هەمی سڕینەوە',
+        deleting_file: 'سڕینەوەی %%',
+        descending: 'نزەندەی',
+        desktop: 'سەروروومیزی',
+        developers: 'پەرەپێدانەران',
+        disable_2fa: 'ناچالاککردنی 2FA',
+        disable_2fa_instructions: 'وشەی تێپەڕی نووسە بۆ ناچالاککردنی 2FA.',
+        documents: 'بەڵگەکان',
+        dont_allow: 'ڕێگەندان',
+        download: 'داگرتن',
+        download_file: 'داگرتنی فایل',
+        email: 'ئیمەیل',
+        email_change_confirmation_sent:
+      'پەیامی پشتڕاستکردنی ئیمەیل بۆ ناونیشانی ئیمەیلە نوێتەوە نێردرا. تکایە پەیامەکانت بپشکنە و ڕێنیشانەکان پەیڕەو بکە بۆ تەواوبوونەوەی ئەم کارە.',
+        email_invalid: 'ئیمەیل نادروستە.',
+        email_or_username: 'ئیمەیل یان ناوی بەکارهێنەر',
+        email_required: 'ئیمەیل پێویستە.',
+        empty_trash: 'بەتاڵکردنەوەی کوڵە',
+        empty_trash_confirmation: 'دڵنیایت کە ئەتەوێت هەموو بابەتەکان لە کوڵەیەکدا هەمی سڕی؟',
+        emptying_trash: 'بەتاڵکردنەوەی کوڵە...',
+        enable_2fa: 'چالاککردنی 2FA',
+        end_hard: 'کۆتای بەهێز',
+        end_soft: 'کۆتای هەواڵ',
+        enlarged_qr_code: 'کۆدی QR گەورەکراو',
+        enter_password_to_confirm_delete_user:
+      'وشەی تێپەڕت بنووسە بۆ پشتڕاستکردنی سڕینەوەی هەژمار',
+        error_message_is_missing: 'پەیامی هەڵە نادیاری.',
+        error_unknown_cause: 'هەڵەیەکی نادیاری رووی دا.',
+        error_uploading_files: 'شکستی هێنا لە بارکردنی فایلەکان',
+        favorites: 'دڵخوازەکان',
+        feedback: 'فیدباک',
+        feedback_c2a:
+      'تکایە فۆرمەکەی خوارەوە بەکاربە بۆ ناردنی فیدباک، لێدوان، و ڕاپۆرتی کێشەکان بۆ ئێمە.',
+        feedback_sent_confirmation:
+      'سوپاس بۆ پەیوەندی کردن. گەر ناونیشانی ئیمەیلەکەت هەیە، بە زووترین کات لەگەڵت پەیوەندیدەکەین.',
+        folder: 'فۆڵدەر',
+        forgot_pass_c2a: 'وشەی تێپەڕت لەبیرچووە؟',
+        from: 'لە',
+        general: 'گشتی',
+        home: 'ماڵەوە',
+        html_document: 'بەڵگەی HTML',
+        hue: 'هیو',
+        incorrect_password: 'وشەی تێپەڕ هەڵەیە',
+        item: 'بابەت',
+        items_in_trash_cannot_be_renamed: 'ئەم بابەتە ناتوانرێت ناونوسێت چونکە لە کوڵەدا هەیە. بۆ ناونوسین، سەبارەکەی لە کوڵەکە دەر بکە.',
+        jpeg_image: 'وێنەی JPEG',
+        language: 'زمان',
+        license: 'لایسەنس',
+        lightness: 'رووناکی',
+        link_copied: 'بەستەر کۆپی کرا',
+        loading: 'بارکردنەوە',
+        log_in: 'چوونەژوورەوە',
+        log_out: 'چوونە دەرەوە',
+        manage_sessions: 'بەڕێوەبردنی دانیشتنەکان',
+        modified: 'گۆڕاو',
+        move: 'جوڵاندن',
+        moving_file: 'جوڵاندنەوەی %%',
+        name: 'ناو',
+        name_cannot_be_empty: 'ناو ناتوانرێت بەتاڵ بێت.',
+        name_cannot_contain_double_period: "ناو ناتوانرێت '..' هەبێت.",
+        name_cannot_contain_period: "ناو ناتوانرێت '.' هەبێت.",
+        name_cannot_contain_slash: "ناو ناتوانرێت '/' هەبێت.",
+        name_must_be_string: 'ناو تەنها پیتەکان دەبێت.',
+        name_too_long: 'ناو ناتوانرێت درێژتر بێت لە %% پیتەکان.',
+        new: 'نوێ',
+        new_email: 'ئیمەیلی نوێ',
+        new_folder: 'فۆڵدەرێکی نوێ',
+        new_password: 'وشەی تێپەڕی نوێ',
+        new_username: 'ناوی بەکارهێنەری نوێ',
+        no: 'نەخێر',
+        ok: 'باشە',
+        open: 'کردنەوە',
+        open_in_new_tab: 'کردنەوە لە تابێکی نوێ',
+        open_with: 'کردنەوە بە',
+        original_name: 'ناوی ڕەسەن',
+        original_path: 'ڕێکەوتی ڕەسەن',
+        password: 'وشەی تێپەڕ',
+        password_changed: 'وشەی تێپەڕ گۆڕدرا.',
+        password_recovery_rate_limit:
+      'گەیشتووی بەرزەبەند؛ تکایە چەند خولەکێک چاوەڕوانبە. بۆ پشتگیری لە ئایندە، هەوڵبدەرەوە زیاتر لە ڕوونکردنی لاپەڕە بکەیت.',
+        password_recovery_token_invalid:
+      'ئەم تۆکنی ڕێکخستنەوەی وشەی تێپەڕە نادروستە.',
+        password_recovery_unknown_error:
+      'هەڵەیەکی نادیاری رووی دا. تکایە دووبارە هەوڵبەرە.',
+        password_required: 'وشەی تێپەڕ پێویستە.',
+        password_strength_error:
+      'وشەی تێپەڕ دەبێت بەلایەنی کەم 8 پیت بێت و تێیدا پیتێکی گەورە، پیتێکی بچووک، ژمارەیەک، و پیتێکی تایبەتی هەبێت.',
+        passwords_do_not_match:
+      '`وشەی تێپەڕی نوێ` و `پشتڕاستکردنی وشەی تێپەڕی نوێ` جیاوازن.',
+        paste: 'دانان',
+        paste_into_folder: 'دانان لە فۆڵدەرەکە',
+        path: 'ڕێکەوت',
+        pictures: 'وێنەکان',
+        plural_suffix: 'کان',
+        preparing: 'ئامادەکردن...',
+        print: 'چاپکردن',
+        privacy: 'تایبەتمەندی',
+        proceed_to_login: 'بەردەوام بوون بۆ چوونەژوورەوە',
+        properties: 'تایبەتمەندیەکان',
+        public: 'گشتی',
+        publish: 'بڵاوکردنەوە',
+        publish_as_website: 'بڵاوکردنەوە وەک وێبسایت',
+        reading_file: 'خوێندنی %strong%',
+        recover_password: 'ڕێکخستنەوەی وشەی تێپەڕ',
+        refer_friends_c2a:
+      '1 گیگابایت بۆ هەر هاوڕێک دەست بەرکە، پەیوەندیدانی هەژمارێک بۆ پوتەر دروست بکە و پشتڕاست بکە. هاوڕێتیش 1 گیگابایت وەرگرتن دەبێت!',
+        refresh: 'بوژانەوە',
+        rename: 'ناونانەوە',
+        replace: 'لە نوێکردنەوە',
+        replace_all: 'لە نوێکردنەوەی هەموو',
+        resend_confirmation_code: 'دووبارە ناردنی کۆدی پشتڕاستکردنەوە',
+        restore: 'گەڕاندنەوە',
+        save: 'پاشەکەوت',
+        saturation: 'سەرەخۆشی',
+        save_account: 'پاشەکەوتکردنی هەژمار',
+        save_account_to_publish: 'تکایە هەژمارێک دروست بکە بۆ بەردەوامبوون.',
+        save_session: 'پاشەکەوتکردنی دانیشتن',
+        save_session_c2a:
+      'هەژمارێک دروست بکە بۆ پاشەکەوتکردنی دانیشتنەکەت و جلە نبەرینەوەی کاریەکانت.',
+        search: 'گەڕان',
+        seconds: 'چرکە',
+        security: 'پاراستن',
+        select: 'دیاریکردن',
+        selected: 'دیاریکراو',
+        sessions: 'دانیشتنەکان',
+        send: 'ناردن',
+        send_password_recovery_email: 'پەیامی ڕێکخستنەوەی وشەی تێپەڕ ناردن',
+        session_saved: 'سوپاس بۆ دروستکردنی هەژمار. ئەم دانیشتنە پاشەکەوتکرا.',
+        settings: 'ڕێکخستنەکان',
+        set_new_password: 'وشەی تێپەڕی نوێ دانان',
+        share: 'هاوبەشکردن',
+        share_to: 'هاوبەشکردن بۆ',
+        shortcut_to: 'شارتی بۆ',
+        show_hidden: 'پیشاندانی شاردراوەکان',
+        sign_in_with_puter: 'چوونەژوورەوە بە پوتەر',
+        sign_up: 'خۆتۆمارکردن',
+        size: 'قەبارە',
+        skip: 'هەڵگرتن',
+        something_went_wrong: 'هەڵەیەکی رووی دا.',
+        sort_by: 'ڕیزکردن بە',
+        status: 'دۆخ',
+        storage_puter_used: 'بەکاربردنی لەلایەن پوتەر',
+        taking_longer_than_usual: 'کەمێک زیاتر کەوتە، تکایە چاوەڕوانبە...',
+        terms: 'مەرجەکان',
+        text_document: 'بەڵگەی دەقی',
+        tos_fineprint:
+      " `بە گەیشتن بۆ 'دروستکردنی هەژماری ئازاد' ڕازییەتی بە {{link=terms}}مەرجەکانی خزمەتگوزاری{{/link}} و {{link=privacy}}پاراستنی تایبەتمەندی{{/link}}ی پوتەر.",
+        transparency: 'ڕووناکی',
+        trash: 'کوڵە',
+        two_factor: 'پشتڕاستکردنی دووجۆرا',
+        two_factor_disabled: '2FA ناچالاک کرا',
+        two_factor_enabled: '2FA چالاک کرا',
+        type: 'جۆر',
+        type_confirm_to_delete_account: "جۆری 'پشتڕاستکردن' بۆ سڕینەوەی هەژمار.",
+        ui_manage_sessions: 'بەڕێوەبردنی دانیشتنەکان',
+        ui_revoke: 'ڕەتکردنەوە',
+        undo: 'پەشیمانبوون',
+        unlimited: 'بێ سنوور',
+        unzip: 'کردنەوەی زیپ',
+        upload: 'بارکردن',
+        upload_here: 'بارکردن لێرە',
+        usage: 'بەکاربردن',
+        username: 'ناوی بەکارهێنەر',
+        username_changed: 'ناوی بەکارهێنەر بەسەرکەوتووی نوێکرا.',
+        username_required: 'ناوی بەکارهێنەر پێویستە.',
+        versions: 'وەشاندنەکان',
+        videos: 'ڤیدیۆکان',
+        visibility: 'پیشاندانی',
+        yes: 'بەڵێ',
+        zip: 'زیپ',
+        zipping_file: 'زیپ کردنەوەی %strong%',
+
+        // === 2FA Setup ===
+        setup2fa_1_instructions: `
+              دەتوانیت هەر ئەپێکی پشتڕاستکردنی دووجۆرا بەکاربهێنیت کە پشتگیری
+              Time-based One-Time Password (TOTP) protocol بیکات. هەندێکە زۆرن بۆ 
+              هەڵبژاردن، بەڵام گەر دڵنیایت
+              <a target="_blank" href="https://authy.com/download">Authy</a>
+              هەڵبژاردنێکی باشە بۆ ئەندرۆید و iOS.
+          `,
+        setup2fa_3_step_heading: 'ناردنی کۆدی 6 ژمارە',
+        setup2fa_4_instructions: `
+              ئەم کۆدانە تەنها ڕێگا بۆ گەیشتنەوە بە هەژمارەکەت گەر تۆ موبایلەکەت 
+              لەبیرچووی یاخود ناتوانی ئەپەکەت بەکاربەریت.
+              دڵنیابە کەیان لە شوێنێکی پاراستنەوەیەکان بنووسیت.
+          `,
+        setup2fa_5_confirmation_1: 'کۆدای پشتڕاستکردنەوەی مەبەستەکانم بنووسنەوە',
+        setup2fa_5_confirmation_2: 'ئامادەم بۆ چالاککردنی 2FA',
+
+        // === 2FA Login ===
+        login2fa_otp_title: 'ناردنی کۆدی 2FA',
+        login2fa_otp_instructions: 'کۆدی 6 ژمارەیە بنووسە لە ئەپەکەت.',
+        login2fa_recovery_title: 'کۆدی پشتڕاستکردنەوەیەک بنووسە',
+        login2fa_recovery_instructions:
+      'یەکێک لە کۆدانە پشتڕاستکردنەوە بنووسە بۆ گەیشتنەوە بە هەژمارەکەت.',
+        login2fa_use_recovery_code: 'بەکارهێنانی کۆدی پشتڕاستکردنەوە',
+        login2fa_recovery_placeholder: 'XXXXXXXX',
+
+        'change': 'بیگۆڕە', // In English: "Change"
+        'reading': 'خوێندنەوە', // In English: "Reading %strong%"
+        'writing': 'دەنوسێ', // In English: "Writing %strong%"
+        'unzipping': 'كردنەوەی فایلی زیپ', // In English: "Unzipping %strong%"
+        'sequencing': 'زنجیرەکردن', // In English: "Sequencing %strong%"
+        'zipping': 'داخستنی فایلی زیپ', // In English: "Zipping %strong%"
+        'Editor': 'دەستکاریکەر', // In English: "Editor"
+        'Viewer': 'بینەر', // In English: "Viewer"
+        'People with access': 'كەسانی دەست گەیشتوو بە', // In English: "People with access"
+        'Share With…': 'بڵاوکردنەوە لەگەڵ...', // In English: "Share With…"
+        'Owner': 'خاوەن', // In English: "Owner"
+        "You can't share with yourself.": 'ناتوانیت لەگەڵ خودی خۆت بڵاوی کەیتەوە', // In English: "You can't share with yourself."
+        'This user already has access to this item': 'ئەم بەکارهێنەرە پێشتر ڕێپێدراوە بۆ ئەم فایلە', // In English: "This user already has access to this item"
+
+        'billing.change_payment_method': 'گۆڕانکاری',
+        'billing.cancel': 'بڕینەوە',
+        'billing.download_invoice': 'داونلۆد بکە',
+        'billing.payment_method': 'شێوازی پارەدان',
+        'billing.payment_method_updated': 'شێوازی پارەدان نوێ کراوەتەوە!',
+        'billing.confirm_payment_method': 'دروستکردنی شێوازی پارەدان',
+        'billing.payment_history': 'مێژووی پارەدان',
+        'billing.refunded': 'بەپێچەوانە کراوە',
+        'billing.paid': 'پارەی دا',
+        'billing.ok': 'باشە',
+        'billing.resume_subscription': 'پاشەکەوتی بەردەوام بکە',
+        'billing.subscription_cancelled': 'بەژداربوونەکەت هەڵوەشێنراوەتەوە',
+        'billing.subscription_cancelled_description': 'تا کۆتایی ئەم ماوەیە تۆ هێشتا دەستت بە بەشداربوونەکەت هەیە',
+        'billing.offering.free': 'بە خۆڕایی',
+        'billing.offering.pro': 'پیشەیی',
+        'billing.offering.professional': 'پیشەیی',
+        'billing.offering.business': 'بزنس',
+        'billing.cloud_storage': 'خزێنەی هەور',
+        'billing.ai_access': 'دەستڕاگەیشتن بە AI',
+        'billing.bandwidth': 'باندفیدت',
+        'billing.apps_and_games': 'ئەپەکان & یارییەکان',
+        'billing.upgrade_to_pro': 'بە %strong% بەرز بکەرەوە',
+        'billing.switch_to': 'گۆڕە بۆ %strong%',
+        'billing.payment_setup': 'بەکارھێنانی پارەدان',
+        'billing.back': 'باک',
+        'billing.you_are_now_subscribed_to': 'ئێستا تۆ بەشداریت لە %strong% tier',
+        'billing.you_are_now_subscribed_to_without_tier': 'ئێستا تۆ بەشداریت',
+        'billing.subscription_cancellation_confirmation': 'ئایا دڵنیایت کە دەتەوێت بەشداربوونەکەت هەڵوەشێنیتەوە؟',
+        'billing.subscription_setup': 'دەستکاریی بەشداربوون',
+        'billing.cancel_it': 'داوایی لێ بکەوە',
+        'billing.keep_it': 'هێشتەوە',
+        'billing.subscription_resumed': 'بەژداربوونت %strong% دەستپێکرایەوە!',
+        'billing.upgrade_now': 'ئێستا نوێکەرەوە',
+        'billing.upgrade': 'Upgrade',
+        'billing.currently_on_free_plan': 'ئێستا لە پلانی بێبەرامبەریت',
+        'billing.download_receipt': 'دانەوەی وەرگیراو',
+        'billing.subscription_check_error': 'کێشەیەک ڕوویدا لەکاتی پشکنینی دۆخی بەشداربوونەکەت',
+        'billing.email_confirmation_needed': ' ئیمەیڵەکەت پشتڕاست نەکراوەتەوە. کۆدێکت بۆ دەنێرین بۆ پشتڕاستکردنەوەی ئێستا',
+        'billing.sub_cancelled_but_valid_until': 'تۆ بەشداربوونەکەت هەڵوەشاندەوە و بە ئۆتۆماتیکی دەگۆڕێت بۆ پلەی خۆڕایی لە کۆتایی ماوەی فۆڕمی فۆرم. جارێكی دیكە هیچ پارەیەكتان لێناگیرێت مەگەر دووبارە بەشداربن',
+        'billing.current_plan_until_end_of_period': 'پلانی ئێستای تۆ تا کۆتایی ئەم ماوەیە بۆ فۆڕمی فۆرم',
+        'billing.current_plan': 'پلانی ئێستا',
+        'billing.cancelled_subscription_tier': 'بەژمارەی هەڵوەشێندراو (%%) ',
+        'billing.manage': 'بەڕێوەبەری',
+        'billing.limited': 'Limited',
+        'billing.expanded': 'بڵاوکراوەتەوە',
+        'billing.accelerated': 'بە خێرایی',
+        'billing.enjoy_msg': '%% لە هەڵگرتنی هەور و سوودی تر وەربگرە',
+        'create_shortcut_s': 'دروستکردنی کورتەڕەوەکان', // In English: "Create Shortcuts"
+        'minimize': 'بچووککردنەوە', // In English: "Minimize"
+        'reload_app': 'ئەپلیکەیشن دووبارە بار بکە', // In English: "Reload App"
+        'publish_as_serverless_worker': 'بڵاوکردنەوە وەک کارمەند', // In English: "Publish as Worker"
+        'used_of': '{{used}} بەکارهاتوو لە {{available}}', // In English: "{{used}} used of {{available}}"
+        'worker': 'کارمەند', // In English: "Worker"
+        'billing.offering.basic': 'بنەڕەتی', // In English: "Basic"
+        'server_timeout': 'سێرڤەرەکە زۆر ماوەیەکی درێژ وەڵامی نەدا. تکایە دووبارە هەوڵ بدە.', // In English: "The server took too long to respond. Please try again."
+        'signup_error': 'هەڵەیەک ڕووی دا لە کاتی تۆماربووندا. تکایە دووبارە هەوڵبدە.', // In English: "An error occurred during signup. Please try again."
+        'alert_error_title': 'هەڵە', // In English: "Error!"
+        'alert_warning_title': 'ئاگاداری', // In English: "Warning!"
+        'alert_info_title': 'زانیاری', // In English: "Info"
+        'alert_success_title': 'سەرکەوتن!', // In English: "Success!"
+        'alert_confirm_title': 'دڵنیایت؟', // In English: "Are you sure?"
+        'alert_yes': 'بەڵێ', // In English: "Yes"
+        'alert_no': 'نەخێر', // In English: "No"
+        'alert_retry': 'دووبارە هەوڵبدە', // In English: "Retry"
+        'alert_cancel': 'هەڵوەشاندنەوە', // In English: "Cancel"
+        'signup_confirm_password': 'دڵنیابوونەوەی وشەی نهێنی', // In English: "Confirm Password"
+        'login_email_username_required': 'ئیمەیڵ یان ناوی بەکارهێنەر پێویستە', // In English: "Email or username is required"
+        'login_password_required': 'وشەی نهێنی پێویستە', // In English: "Password is required"
+        'window_title_open': 'کردنەوە', // In English: "Open"
+        'window_title_change_password': 'گۆڕینی وشەی نهێنی', // In English: "Change Password"
+        'window_title_select_font': 'فۆنت هەڵبژێرە', // In English: "Select font…"
+        'window_title_set_new_password': 'وشەی نهێنی نوێ دابنێ', // In English: "Set New Password"
+        'window_title_publish_website': 'بڵاوکردنەوەی وێب‌سایت', // In English: "Publish Website"
+        'window_title_publish_worker': 'بڵاوکردنەوەی کارمەند', // In English: "Publish Worker"
+        'window_title_authenticating': 'پەسندکردنەوە', // In English: "Authenticating..."
+        'item_shared_by_you': 'تۆ ئەم شتە بە هەندێک بەکارهێنەرێکی تر هاوبەش کردووە.', // In English: "You have shared this item with at least one other user."
+        'item_shortcut': 'کورتەڕەو', // In English: "Shortcut"
+        'item_associated_websites': 'وێب‌سایتێکی پەیوەست', // In English: "Associated website"
+        'item_associated_websites_plural': 'وێب‌سایتە پەیوەستەکان', // In English: "Associated websites"
+        'no_suitable_apps_found': 'هیچ ئەپێکی گونجاو نەدۆزرایەوە', // In English: "No suitable apps found"
+        'window_click_to_go_back': 'کرتە بکە بۆ چوونە دواوە', // In English: "Click to go back."
+        'window_click_to_go_forward': 'کرتە بکە بۆ چوونە پێشەوە', // In English: "Click to go forward."
+        'window_click_to_go_up': 'کرتە بکە بۆ چوونە بوخچەیەکی سەرەوە', // In English: "Click to go one directory up."
+        'window_title_puter': 'پوتێر', // In English: "Puter"
+        'window_folder_empty': 'ئەم بوخچەیە بەتاڵە', // In English: "This folder is empty"
+    },
+};
+
+export default ku;

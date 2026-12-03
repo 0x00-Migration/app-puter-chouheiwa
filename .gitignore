@@ -1,2 +1,8 @@
 node_modules/
 .acde/
+.dev-data/
+volatile/
+backend/build/
+backend/extensions/
+*.log
+puter-acdev-*.tar.gz

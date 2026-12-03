@@ -1,14 +1,27 @@
 {
-  "name": "my-app",
+  "name": "puter-dopameos-backend",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "acdev dev",
-    "build": "acdev build",
-    "check": "acdev check"
+    "install:upstream": "cd vendor/puter && npm ci --ignore-scripts --no-audit --no-fund",
+    "wire": "bun backend/wire-compat.js",
+    "build:gui": "cd vendor/puter/src/gui && node build.js",
+    "build:sdk": "cd vendor/puter/src/puter-js && npm run build",
+    "start": "bash backend/instance.sh start",
+    "stop": "bash backend/instance.sh stop",
+    "restart": "bash backend/instance.sh restart",
+    "health": "bash backend/instance.sh health",
+    "probe": "bun backend/probe-compat.js && bun backend/probe-sqlite-client.js",
+    "test": "bun backend/test-functional.js",
+    "test:persistence": "bun backend/test-persistence.js",
+    "check": "bun run wire && bun run probe && acdev check --platform linux",
+    "build": "bun run wire && bun run build:gui && bun run build:sdk && bun backend/build-package.js"
   },
   "devDependencies": {
-    "@acde/api": "https://pkgs.dopame.ai/acdev/0.1.3/acde-api-0.1.3.tar.gz"
+    "@acde/api": "https://pkgs.dopame.ai/acdev/1.2.3/acde-api-1.2.3.tar.gz"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.4.5",
+  "dependencies": {
+    "bcryptjs": "3.0.3"
+  }
 }

@@ -1,0 +1,16 @@
+{
+  "name": "better-sqlite3",
+  "version": "12.11.1",
+  "description": "bun:sqlite-backed compatibility shim for better-sqlite3, covering the Puter SqliteDatabaseClient call surface (prepare/all/get/run/exec/transaction/close, safeIntegers, SqliteError). Loads no native addon.",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "MIT",
+  "keywords": [
+    "sqlite",
+    "bun",
+    "bun:sqlite",
+    "better-sqlite3",
+    "knex",
+    "compat"
+  ]
+}

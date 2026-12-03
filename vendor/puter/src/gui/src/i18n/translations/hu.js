@@ -1,0 +1,351 @@
+/*
+ * Copyright (C) 2024-present Puter Technologies Inc.
+ *
+ * This file is part of Puter.
+ *
+ * Puter is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+const hu = {
+    name: 'Magyar',
+    english_name: 'Hungarian',
+    code: 'hu',
+    dictionary: {
+        about: 'Névjegy',
+        account: 'Fiók',
+        account_password: 'Fiók jelszó megerősítése',
+        access_granted_to: 'Hozzáférés engedélyezve',
+        add_another_account: 'Másik fiók hozzáadása',
+        all_fields_required: 'Minden mező kitöltése kötelező.',
+        allow: 'Engedélyez',
+        ascending: 'Növekvő',
+        associated_websites: 'Kapcsolódó weboldalak',
+        cancel: 'Mégsem',
+        change_email: 'Email módosítása',
+        change_language: 'Nyelv módosítása',
+        change_password: 'Jelszó módosítása',
+        change_username: 'Felhasználónév módosítása',
+        close: 'Bezár',
+        close_all_windows_and_log_out: 'Ablakok bezárása és kijelentkezés',
+        confirm: 'Megerősít',
+        confirm_account_for_free_referral_storage_c2a: 'Hozz létre egy fiókot és erősítsd meg email címedet, hogy 1 GB ingyenes tárhelyet kapj. A barátod is kap 1 GB ingyenes tárhelyet.',
+        confirm_code_generic_incorrect: 'Hibás kód.',
+        confirm_code_generic_too_many_requests: 'Túl sok kérés. Kérlek, várj néhány percet.',
+        confirm_code_2fa_instruction: 'Add meg a 6-jegyű kódot a hitelesítő alkalmazásodból.',
+        confirm_delete_multiple_items: 'Biztosan véglegesen törölni akarod ezeket az elemeket?',
+        confirm_delete_single_item: 'Biztosan véglegesen törölni akarod ezt az elemet?',
+        confirm_open_apps_log_out: 'Nyitott alkalmazásaid vannak. Biztosan ki akarsz jelentkezni?',
+        confirm_new_password: 'Új jelszó megerősítése',
+        confirm_delete_user: 'Biztosan törölni akarod a fiókodat? Minden fájlod és adatod véglegesen törlődik. Ez a művelet nem visszavonható.',
+        confirm_delete_user_title: 'Fiók törlése?',
+        confirm_session_revoke: 'Biztosan visszavonod ezt a munkamenetet?',
+        confirm_your_email_address: 'Email címed megerősítése',
+        contact_us: 'Kapcsolat',
+        continue: 'Folytatás',
+        copy: 'Másolás',
+        copy_link: 'Link másolása',
+        copying: 'Másolás',
+        copying_file: 'Másolás: %%',
+        create_account: 'Fiók létrehozása',
+        create_free_account: 'Ingyenes fiók létrehozása',
+        create_shortcut: 'Parancsikon létrehozása',
+        credits: 'Kreditek',
+        current_password: 'Jelenlegi jelszó',
+        cut: 'Kivágás',
+        close_all: 'Összes bezárása',
+        created: 'Létrehozva',
+        date_modified: 'Módosítás dátuma',
+        delete: 'Törlés',
+        delete_account: 'Fiók törlése',
+        delete_permanently: 'Végleges törlés',
+        deleting_file: 'Törlés: %%',
+        descending: 'Csökkenő',
+        desktop: 'Asztal',
+        developers: 'Fejlesztők',
+        disable_2fa: '2FA letiltása',
+        disable_2fa_instructions: 'Add meg a jelszavad a 2FA letiltásához.',
+        documents: 'Dokumentumok',
+        dont_allow: 'Nem engedélyez',
+        download: 'Letöltés',
+        download_file: 'Fájl letöltése',
+        email: 'Email',
+        email_change_confirmation_sent: 'Megerősítő emailt küldtünk az új email címedre. Kérlek, ellenőrizd a postaládádat és kövesd az utasításokat a folyamat befejezéséhez.',
+        email_invalid: 'Érvénytelen email cím.',
+        email_or_username: 'Email vagy Felhasználónév',
+        email_required: 'Email szükséges.',
+        empty_trash: 'Kuka ürítése',
+        empty_trash_confirmation: 'Biztosan véglegesen törölni akarod a Kukában lévő elemeket?',
+        emptying_trash: 'Kuka ürítése...',
+        enable_2fa: '2FA engedélyezése',
+        end_hard: 'Kemény befejezés',
+        end_soft: 'Lágy befejezés',
+        enlarged_qr_code: 'Nagyított QR kód',
+        enter_password_to_confirm_delete_user: 'Add meg a jelszavad a fiók törlésének megerősítéséhez',
+        error_message_is_missing: 'Hiányzik a hibaüzenet.',
+        error_unknown_cause: 'Ismeretlen hiba történt.',
+        error_uploading_files: 'Fájlok feltöltése sikertelen',
+        favorites: 'Kedvencek',
+        feedback: 'Visszajelzés',
+        feedback_c2a: 'Kérlek, használd az alábbi űrlapot, hogy elküldd nekünk visszajelzésedet, észrevételeidet és hibajelentéseidet.',
+        feedback_sent_confirmation: 'Köszönjük, hogy kapcsolatba léptél velünk. Ha van email címed a fiókodhoz társítva, hamarosan hallani fogsz rólunk.',
+        folder: 'Mappa',
+        forgot_pass_c2a: 'Elfelejtetted a jelszavad?',
+        from: 'Tól',
+        general: 'Általános',
+        home: 'Otthon',
+        html_document: 'HTML dokumentum',
+        hue: 'Színárnyalat',
+        incorrect_password: 'Helytelen jelszó',
+        item: 'elem',
+        items_in_trash_cannot_be_renamed: 'Ez az elem nem nevezhető át, mert a kukában van. A név megváltoztatásához először húzd ki a Kukából.',
+        jpeg_image: 'JPEG kép',
+        language: 'Nyelv',
+        license: 'Licenc',
+        lightness: 'Világosság',
+        link_copied: 'Link másolva',
+        loading: 'Betöltés',
+        log_in: 'Bejelentkezés',
+        log_out: 'Kijelentkezés',
+        manage_sessions: 'Munkamenetek kezelése',
+        modified: 'Módosítva',
+        move: 'Mozgatás',
+        moving_file: 'Mozgatás: %%',
+        name: 'Név',
+        name_cannot_be_empty: 'A név nem lehet üres.',
+        name_cannot_contain_double_period: "A név nem tartalmazhatja a '..' karaktert.",
+        name_cannot_contain_period: "A név nem tartalmazhatja a '.' karaktert.",
+        name_cannot_contain_slash: "A név nem tartalmazhatja a '/' karaktert.",
+        name_must_be_string: 'A név csak szöveg lehet.',
+        name_too_long: 'A név nem lehet hosszabb, mint %% karakter.',
+        new: 'Új',
+        new_email: 'Új email',
+        new_folder: 'Új mappa',
+        new_password: 'Új jelszó',
+        new_username: 'Új felhasználónév',
+        no: 'Nem',
+        ok: 'Rendben',
+        open: 'Megnyitás',
+        open_in_new_tab: 'Megnyitás új lapon',
+        open_with: 'Megnyitás ezzel',
+        original_name: 'Eredeti név',
+        original_path: 'Eredeti útvonal',
+        password: 'Jelszó',
+        password_changed: 'Jelszó megváltoztatva.',
+        password_recovery_rate_limit: 'Elérted a korlátunkat; kérlek, várj néhány percet. A jövőben kerüld az oldal túl sokszori újratöltését.',
+        password_recovery_token_invalid: 'Ez a jelszó visszaállítási token már nem érvényes.',
+        password_recovery_unknown_error: 'Ismeretlen hiba történt. Kérlek, próbáld újra később.',
+        password_required: 'Jelszó szükséges.',
+        password_strength_error: 'A jelszónak legalább 8 karakter hosszúnak kell lennie és tartalmaznia kell legalább egy nagybetűt, egy kisbetűt, egy számot és egy speciális karaktert.',
+        passwords_do_not_match: "'Új jelszó' és 'Új jelszó megerősítése' nem egyeznek.",
+        paste: 'Beillesztés',
+        paste_into_folder: 'Beillesztés a mappába',
+        path: 'Útvonal',
+        pictures: 'Képek',
+        plural_suffix: 'k',
+        preparing: 'Előkészítés...',
+        print: 'Nyomtatás',
+        privacy: 'Adatvédelem',
+        proceed_to_login: 'Folytatás a bejelentkezéshez',
+        properties: 'Tulajdonságok',
+        public: 'Nyilvános',
+        publish: 'Közzététel',
+        publish_as_website: 'Közzététel weboldalként',
+        reading_file: 'Fájl olvasása: %strong%',
+        recover_password: 'Jelszó visszaállítása',
+        refer_friends_c2a: 'Kapj 1 GB-ot minden barátodért, aki létrehoz és megerősít egy fiókot a Puteren. A barátod is kap 1 GB-ot!',
+        refresh: 'Frissítés',
+        rename: 'Átnevezés',
+        replace: 'Csere',
+        replace_all: 'Összes cseréje',
+        resend_confirmation_code: 'Megerősítő kód újraküldése',
+        restore: 'Visszaállítás',
+        save: 'Mentés',
+        saturation: 'Telítettség',
+        save_account: 'Fiók mentése',
+        save_account_to_publish: 'A folytatáshoz kérlek, hozz létre egy fiókot.',
+        save_session: 'Munkamenet mentése',
+        save_session_c2a: 'Hozz létre egy fiókot, hogy mentsd az aktuális munkamenetedet és elkerüld a munkád elvesztését.',
+        search: 'Keresés',
+        seconds: 'másodperc',
+        security: 'Biztonság',
+        select: 'Kiválasztás',
+        selected: 'kiválasztva',
+        sessions: 'Munkamenetek',
+        send: 'Küldés',
+        send_password_recovery_email: 'Jelszó visszaállító email küldése',
+        session_saved: 'Köszönjük, hogy létrehoztál egy fiókot. Ez a munkamenet mentésre került.',
+        settings: 'Beállítások',
+        set_new_password: 'Új jelszó beállítása',
+        share: 'Megosztás',
+        share_to: 'Megosztás ide:',
+        shortcut_to: 'Parancsikon ide:',
+        show_hidden: 'Rejtett megjelenítése',
+        sign_in_with_puter: 'Bejelentkezés Puterrel',
+        sign_up: 'Regisztráció',
+        size: 'Méret',
+        skip: 'Kihagyás',
+        something_went_wrong: 'Valami hiba történt.',
+        sort_by: 'Rendezés',
+        status: 'Állapot',
+        storage_puter_used: 'Puter által használt',
+        taking_longer_than_usual: 'Kicsit tovább tart, mint általában. Kérlek várj...',
+        terms: 'Feltételek',
+        text_document: 'Szöveges dokumentum',
+        tos_fineprint: "A 'Ingyenes fiók létrehozása' gombra kattintva elfogadod a Puter {{link=terms}}Szolgáltatási feltételeit{{/link}} és {{link=privacy}}Adatvédelmi irányelveit{{/link}}.",
+        transparency: 'Átlátszóság',
+        trash: 'Kuka',
+        two_factor: 'Kétfaktoros hitelesítés',
+        two_factor_disabled: '2FA letiltva',
+        two_factor_enabled: '2FA engedélyezve',
+        type: 'Típus',
+        type_confirm_to_delete_account: "Írd be, hogy 'megerősít' a fiók törléséhez.",
+        ui_manage_sessions: 'Munkamenetkezelő',
+        ui_revoke: 'Visszavonás',
+        undo: 'Visszavonás',
+        unlimited: 'Korlátlan',
+        unzip: 'Kibontás',
+        upload: 'Feltöltés',
+        upload_here: 'Feltöltés ide',
+        usage: 'Használat',
+        username: 'Felhasználónév',
+        username_changed: 'A felhasználónév sikeresen frissítve.',
+        username_required: 'Felhasználónév szükséges.',
+        versions: 'Verziók',
+        videos: 'Videók',
+        visibility: 'Láthatóság',
+        yes: 'Igen',
+        zip: 'Zip',
+        zipping_file: 'Tömörítés: %strong%',
+
+        // === 2FA Setup ===
+        setup2fa_1_instructions: "Bármely hitelesítő alkalmazást használhatod, amely támogatja az időalapú egyszeri jelszó (TOTP) protokollt. Sok választási lehetőség van, de ha nem vagy biztos benne, az <a target='_blank' href='https://authy.com/download'>Authy</a> jó választás Android és iOS rendszeren.",
+        setup2fa_3_step_heading: 'Add meg a 6-jegyű kódot',
+        setup2fa_4_instructions: 'Ezek a helyreállítási kódok az egyetlen módja annak, hogy hozzáférj a fiókodhoz, ha elveszíted a telefonodat vagy nem tudod használni a hitelesítő alkalmazásodat. Ügyelj arra, hogy biztonságos helyen tárold őket.',
+        setup2fa_5_confirmation_1: 'A helyreállítási kódokat biztonságos helyen tároltam',
+        setup2fa_5_confirmation_2: 'Készen állok a 2FA engedélyezésére',
+
+        // === 2FA Login ===
+        login2fa_otp_title: '2FA kód megadása',
+        login2fa_otp_instructions: 'Add meg a 6-jegyű kódot a hitelesítő alkalmazásodból.',
+        login2fa_recovery_title: 'Add meg egy helyreállítási kódot',
+        login2fa_recovery_instructions: 'Add meg az egyik helyreállítási kódodat a fiókhoz való hozzáféréshez.',
+        login2fa_use_recovery_code: 'Használj helyreállítási kódot',
+        login2fa_recovery_placeholder: 'XXXXXXXX',
+
+        'change': 'Módosítás', // In English: "Change"
+        'reading': 'Olvasás %strong%', // In English: "Reading %strong%"
+        'writing': 'Írás %strong%', // In English: "Writing %strong%"
+        'unzipping': 'Kibontás %strong%', // In English: "Unzipping %strong%"
+        'sequencing': 'Sorba rendezés %strong%', // In English: "Sequencing %strong%"
+        'zipping': 'Tömörítés %strong%', // In English: "Zipping %strong%"
+        'Editor': 'Szerkesztő', // In English: "Editor"
+        'Viewer': 'Megtekintő', // In English: "Viewer"
+        'People with access': 'Hozzáféréssel rendelkező emberek', // In English: "People with access"
+        'Share With…': 'Oszd Meg…', // In English: "Share With…"
+        'Owner': 'Tulajdonos', // In English: "Owner"
+        "You can't share with yourself.": 'Nem oszthatod meg magaddal.', // In English: "You can't share with yourself."
+        'This user already has access to this item': 'Ez a felhasználó már hozzáfér ehhez az elemhez', // In English: "This user already has access to this item"
+
+        'billing.change_payment_method': 'Módosítás', // In English: "Change"
+        'billing.cancel': 'Lemondás', // In English: "Cancel"
+        'billing.change_payment_method': 'Fizetési mód megváltoztatása', // In English: "Change"
+        'billing.cancel': 'Mégse', // In English: "Cancel"
+        'billing.download_invoice': 'Letöltés', // In English: "Download"
+        'billing.payment_method': 'Fizetési mód', // In English: "Payment Method"
+        'billing.payment_method_updated': 'A fizetési mód frissítve!', // In English: "Payment method updated!"
+        'billing.confirm_payment_method': 'Fizetési mód megerősítése', // In English: "Confirm Payment Method"
+        'billing.payment_history': 'Fizetési előzmények', // In English: "Payment History"
+        'billing.refunded': 'Visszatérítve', // In English: "Refunded"
+        'billing.paid': 'Fizetve', // In English: "Paid"
+        'billing.ok': 'OK', // In English: "OK"
+        'billing.resume_subscription': 'Előfizetés folytatása', // In English: "Resume Subscription"
+        'billing.subscription_cancelled': 'Az előfizetésed lemondva.', // In English: "Your subscription has been canceled."
+        'billing.subscription_cancelled_description': 'Az aktuális számlázási időszak végéig továbbra is hozzáférsz az előfizetésedhez.', // In English: "You will still have access to your subscription until the end of this billing period."
+        'billing.offering.free': 'Ingyenes', // In English: "Free"
+        'billing.offering.pro': 'Professzionális', // In English: "Professional"
+        'billing.offering.professional': 'Professzionális', // In English: "Professional"
+        'billing.offering.business': 'Üzleti', // In English: "Business"
+        'billing.cloud_storage': 'Felhő Tárhely', // In English: "Cloud Storage"
+        'billing.ai_access': 'AI hozzáférés', // In English: "AI Access"
+        'billing.bandwidth': 'Sávszélesség', // In English: "Bandwidth"
+        'billing.apps_and_games': 'Alkalmazások és játékok', // In English: "Apps & Games"
+        'billing.upgrade_to_pro': 'Csomag váltása erre: %strong%', // In English: "Upgrade to %strong%"
+        'billing.switch_to': 'Váltás erre: %strong%', // In English: "Switch to %strong%"
+        'billing.payment_setup': 'Fizetési beállítás', // In English: "Payment Setup"
+        'billing.back': 'Vissza', // In English: "Back"
+        'billing.you_are_now_subscribed_to': 'Mostantól feliratkoztál a %strong% csomagra.', // In English: "You are now subscribed to %strong% tier."
+        'billing.you_are_now_subscribed_to_without_tier': 'Mostantól előfizettél', // In English: "You are now subscribed"
+        'billing.subscription_cancellation_confirmation': 'Biztos, hogy le akarod mondani az előfizetésedet?', // In English: "Are you sure you want to cancel your subscription?"
+        'billing.subscription_setup': 'Előfizetés beállítása', // In English: "Subscription Setup"
+        'billing.cancel_it': 'Mondd le', // In English: "Cancel It"
+        'billing.keep_it': 'Tartsd meg', // In English: "Keep It"
+        'billing.subscription_resumed': 'A(z) %strong% előfizetésed folytatva lett!', // In English: "Your %strong% subscription has been resumed!"
+        'billing.upgrade_now': 'Válts magasabb csomagra most', // In English: "Upgrade Now"
+        'billing.upgrade': 'Csomag Váltása', // In English: "Upgrade"
+        'billing.currently_on_free_plan': 'Jelenleg az ingyenes csomagon vagy.', // In English: "You are currently on the free plan."
+        'billing.download_receipt': 'Nyugta letöltése', // In English: "Download Receipt"
+        'billing.subscription_check_error': 'Hiba történt az előfizetési állapot ellenőrzése közben.', // In English: "A problem occurred while checking your subscription status."
+        'billing.email_confirmation_needed': 'Az e-mail címed még nincs megerősítve. Most küldünk egy kódot a megerősítéshez.', // In English: "Your email has not been confirmed. We'll send you a code to confirm it now."
+        'billing.sub_cancelled_but_valid_until': 'Lemondtad az előfizetésedet, és a számlázási időszak végén automatikusan az ingyenes csomagra vált. Nem fogsz újra díjat fizetni, hacsak nem fizetsz elő újra.', // In English: "You have cancelled your subscription and it will automatically switch to the free tier at the end of the billing period. You will not be charged again unless you re-subscribe."
+        'billing.current_plan_until_end_of_period': 'Az aktuális csomagod a számlázási időszak végéig.', // In English: "Your current plan until the end of this billing period."
+        'billing.current_plan': 'Jelenlegi csomag', // In English: "Current plan"
+        'billing.cancelled_subscription_tier': 'Lemondott Előfizetés (%%)', // In English: "Cancelled Subscription (%%)"
+        'billing.manage': 'Kezelés', // In English: "Manage"
+        'billing.limited': 'Korlátozott', // In English: "Limited"
+        'billing.expanded': 'Bővített', // In English: "Expanded"
+        'billing.accelerated': 'Gyorsított', // In English: "Accelerated"
+        'billing.enjoy_msg': 'Élvezd a %% Felhőtárhelyet és további előnyöket.', // In English: "Enjoy %% of Cloud Storage plus other benefits."
+        'create_shortcut_s': 'Parancsikonok létrehozása', // English: "Create Shortcuts"
+        'minimize': 'Minimalizálás', // English: "Minimize"
+        'reload_app': 'Alkalmazás újratöltése', // English: "Reload App"
+        'publish_as_serverless_worker': 'Munkás közzététele', // English: "Publish as Worker"
+        'used_of': '{{used}} használt a {{available}}-ból', // English: "{{used}} used of {{available}}"
+        'worker': 'Munkás', // English: "Worker"
+        'billing.offering.basic': 'Alap', // English: "Basic"
+        'server_timeout': 'A szerver túl sokáig válaszolt. Kérjük, próbálja meg újra.', // English: "The server took too long to respond. Please try again."
+        'signup_error': 'Hiba történt a regisztráció során. Kérjük, próbálja újra.', // English: "An error occurred during signup. Please try again."
+        'alert_error_title': 'Hiba!', // English: "Error!"
+        'alert_warning_title': 'Figyelmeztetés!', // English: "Warning!"
+        'alert_info_title': 'Információ', // English: "Info"
+        'alert_success_title': 'Siker!', // English: "Success!"
+        'alert_confirm_title': 'Biztos benne?', // English: "Are you sure?"
+        'alert_yes': 'Igen', // English: "Yes"
+        'alert_no': 'Nem', // English: "No"
+        'alert_retry': 'Újrapróbálkozás', // English: "Retry"
+        'alert_cancel': 'Mégse', // English: "Cancel"
+        'signup_confirm_password': 'Jelszó megerősítése', // English: "Confirm Password"
+        'login_email_username_required': 'E-mail vagy felhasználónév megadása kötelező', // English: "Email or username is required"
+        'login_password_required': 'Jelszó megadása kötelező', // English: "Password is required"
+        'window_title_open': 'Megnyitás', // English: "Open"
+        'window_title_change_password': 'Jelszó módosítása', // English: "Change Password"
+        'window_title_select_font': 'Betű kiválasztása…', // English: "Select font…"
+        'window_title_set_new_password': 'Új jelszó beállítása', // English: "Set New Password"
+        'window_title_publish_website': 'Webhely közzététele', // English: "Publish Website"
+        'window_title_publish_worker': 'Munkás közzététele', // English: "Publish Worker"
+        'window_title_authenticating': 'Hitelesítés...', // English: "Authenticating..."
+        'item_shared_by_you': 'Legalább egy másik felhasználóval megosztotta ezt az elemet.', // English: "You have shared this item with at least one other user."
+        'item_shortcut': 'Parancsikon', // English: "Shortcut"
+        'item_associated_websites': 'Kapcsolódó webhely', // English: "Associated website"
+        'item_associated_websites_plural': 'Kapcsolódó webhelyek', // English: "Associated websites"
+        'no_suitable_apps_found': 'Nem találhatók megfelelő alkalmazások', // English: "No suitable apps found"
+        'window_click_to_go_back': 'Kattintson a visszalépéshez.', // English: "Click to go back."
+        'window_click_to_go_forward': 'Kattintson a továbblépéshez.', // English: "Click to go forward."
+        'window_click_to_go_up': 'Kattintson a szülőmappa megnyitásához.', // English: "Click to go one directory up."
+        'window_title_puter': 'Puter', // English: "Puter"
+        'window_folder_empty': 'Ez a mappa üres', // English: "This folder is empty"
+
+    },
+};
+
+export default hu;

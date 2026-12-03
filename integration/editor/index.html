@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Puter 文本编辑器</title>
+  <link rel="stylesheet" href="/builtin/editor/editor.css">
+  <script type="module" src="/builtin/editor/editor.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Puter 文本编辑器</h1>
+    <div class="toolbar">
+      <label for="file">当前 Puter 文件</label>
+      <input id="file" type="text" readonly placeholder="请从 Puter 桌面打开文本文件">
+      <button id="reload" disabled>重新读取</button>
+      <button id="save" disabled>保存</button>
+    </div>
+    <label for="text">文件文本</label>
+    <textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled aria-describedby="help"></textarea>
+    <p id="help">UTF-8 文本 · 保留已有换行 · Ctrl / ⌘ + S 保存。保存前会检查文件是否已被其他窗口修改。</p>
+    <p id="status" role="status" aria-live="polite">正在连接 Puter…</p>
+    <p id="error" role="alert" hidden></p>
+  </main>
+</body>
+</html>

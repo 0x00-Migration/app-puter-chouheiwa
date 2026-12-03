@@ -1,0 +1,20 @@
+{
+  "src/backend/clients/database/PostgresDatabaseClient.ts | TS2322": 1,
+  "src/backend/clients/s3/S3Client.ts | TS2307": 2,
+  "src/backend/controllers/auth/AuthController.ts | TS2345": 1,
+  "src/backend/controllers/fs/FSController.ts | TS7011": 1,
+  "src/backend/controllers/homepage/HomepageController.ts | TS2352": 1,
+  "src/backend/controllers/wisp/WispController.ts | TS2345": 1,
+  "src/backend/core/http/__typecheck__.ts | TS2578": 1,
+  "src/backend/core/http/middleware/errorHandler.ts | TS2345": 1,
+  "src/backend/drivers/ai/shared/integrationTestUtil.ts | TS7011": 1,
+  "src/backend/services/apps/AppPermissionService.ts | TS2345": 2,
+  "src/backend/services/broadcast/BroadcastService.ts | TS2345": 2,
+  "src/backend/services/homepage/PuterHomepageService.ts | TS2345": 1,
+  "src/backend/services/localworker/LocalWorkerService.ts | TS7018": 3,
+  "src/backend/stores/fs/S3ObjectStore.ts | TS7011": 1,
+  "src/backend/testUtil.ts | TS1470": 1,
+  "src/backend/testUtil.ts | TS2345": 1,
+  "src/backend/util/privateLaunchAccess.ts | TS2345": 1,
+  "src/backend/vitest.config.ts | TS7018": 1
+}

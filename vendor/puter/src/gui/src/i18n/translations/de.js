@@ -1,0 +1,356 @@
+/*
+ * Copyright (C) 2024-present Puter Technologies Inc.
+ *
+ * This file is part of Puter.
+ *
+ * Puter is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+const de = {
+    name: 'Deutsch',
+    english_name: 'German',
+    code: 'de',
+    dictionary: {
+        about: 'Über',
+        account: 'Konto',
+        account_password: 'Kontopasswort eingeben',
+        access_granted_to: 'Zugriff gewährt an',
+        add_another_account: 'Weiteres Konto hinzufügen',
+        all_fields_required: 'Alle Felder sind erforderlich.',
+        allow: 'Erlauben',
+        ascending: 'Aufsteigend',
+        associated_websites: 'Zugeordnete Webseiten',
+        cancel: 'Abbrechen',
+        change_email: 'E-Mail ändern',
+        change_language: 'Sprache ändern',
+        change_password: 'Passwort ändern',
+        change_username: 'Benutzername ändern',
+        close: 'Schließen',
+        close_all_windows_and_log_out: 'Fenster schließen und abmelden',
+        confirm_account_for_free_referral_storage_c2a: 'Erstellen Sie ein Konto und bestätigen Sie Ihre E-Mail-Adresse, um 1 GB kostenlosen Speicherplatz zu erhalten. Ihr Freund erhält ebenfalls 1 GB kostenlosen Speicherplatz.',
+        confirm_code_generic_incorrect: 'Falscher Code.',
+        confirm_code_generic_too_many_requests: 'Zu viele Anfragen. Bitte warten Sie ein paar Minuten.',
+        confirm_code_2fa_instruction: 'Geben Sie den 6-stelligen Code aus Ihrer Authentifizierungs-App ein.',
+        confirm_delete_multiple_items: 'Möchten Sie diese Elemente dauerhaft löschen?',
+        confirm_delete_single_item: 'Möchten Sie dieses Element dauerhaft löschen?',
+        confirm_open_apps_log_out: 'Sie haben geöffnete Apps. Möchten Sie sich wirklich abmelden?',
+        confirm_new_password: 'Neues Passwort bestätigen',
+        confirm_delete_user: 'Möchten Sie Ihr Konto wirklich löschen? Alle Ihre Dateien und Daten werden dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.',
+        confirm_delete_user_title: 'Konto löschen?',
+        confirm_session_revoke: 'Möchten Sie diese Sitzung wirklich widerrufen?',
+        confirm_your_email_address: 'Bestätigen Sie Ihre E-Mail-Adresse',
+        contact_us: 'Kontaktieren Sie uns',
+        continue: 'Weiter',
+        copy: 'Kopieren',
+        copy_link: 'Link kopieren',
+        copying: 'Kopiere',
+        copying_file: 'Kopieren von %%',
+        create_account: 'Konto erstellen',
+        create_free_account: 'Kostenloses Konto erstellen',
+        create_shortcut: 'Verknüpfung erstellen',
+        credits: 'Mitwirkende',
+        current_password: 'Aktuelles Passwort',
+        cut: 'Ausschneiden',
+        close_all: 'Alle schließen',
+        created: 'Erstellt',
+        date_modified: 'Datum geändert',
+        delete: 'Löschen',
+        delete_account: 'Konto löschen',
+        delete_permanently: 'Dauerhaft löschen',
+        deleting_file: 'Löschen von %%',
+        descending: 'Absteigend',
+        desktop: 'Desktop',
+        developers: 'Entwickler',
+        disable_2fa: '2FA deaktivieren',
+        disable_2fa_instructions: 'Geben Sie Ihr Passwort ein, um 2FA zu deaktivieren.',
+        documents: 'Dokumente',
+        dont_allow: 'Nicht erlauben',
+        download: 'Herunterladen',
+        download_file: 'Datei herunterladen',
+        email: 'E-Mail',
+        email_change_confirmation_sent: 'Eine Bestätigungs-E-Mail wurde an Ihre neue E-Mail-Adresse gesendet. Bitte überprüfen Sie Ihren Posteingang und folgen Sie den Anweisungen, um den Vorgang abzuschließen.',
+        email_invalid: 'E-Mail ist ungültig.',
+        email_or_username: 'E-Mail oder Benutzername',
+        email_required: 'E-Mail ist erforderlich.',
+        empty_trash: 'Papierkorb leeren',
+        empty_trash_confirmation: 'Möchten Sie die Elemente im Papierkorb wirklich dauerhaft löschen?',
+        emptying_trash: 'Papierkorb wird geleert…',
+        enable_2fa: '2FA aktivieren',
+        end_hard: 'Hart beenden',
+        end_soft: 'Weich beenden',
+        enlarged_qr_code: 'Vergrößerter QR-Code',
+        enter_password_to_confirm_delete_user: 'Geben Sie Ihr Passwort ein, um die Löschung des Kontos zu bestätigen',
+        error_message_is_missing: 'Fehlermeldung fehlt.',
+        error_unknown_cause: 'Ein unbekannter Fehler ist aufgetreten.',
+        error_uploading_files: 'Dateien konnten nicht hochgeladen werden',
+        favorites: 'Favoriten',
+        feedback: 'Rückmeldung',
+        feedback_c2a: 'Bitte verwenden Sie das folgende Formular, um uns Ihre Rückmeldung, Kommentare und Fehlerberichte zu senden.',
+        feedback_sent_confirmation: 'Danke, dass Sie uns kontaktiert haben. Wenn Sie eine E-Mail mit Ihrem Konto verknüpft haben, werden Sie so schnell wie möglich von uns hören.',
+        folder: 'Ordner',
+        forgot_pass_c2a: 'Passwort vergessen?',
+        from: 'Von',
+        general: 'Allgemein',
+        home: 'Startseite',
+        html_document: 'HTML-Dokument',
+        hue: 'Farbton',
+        incorrect_password: 'Falsches Passwort',
+        item: 'Element',
+        items_in_trash_cannot_be_renamed: 'Dieses Element kann nicht umbenannt werden, da es sich im Papierkorb befindet. Um dieses Element umzubenennen, ziehen Sie es zunächst aus dem Papierkorb.',
+        jpeg_image: 'JPEG-Bild',
+        language: 'Sprache',
+        license: 'Lizenz',
+        lightness: 'Helligkeit',
+        link_copied: 'Link kopiert',
+        loading: 'Laden',
+        log_in: 'Anmelden',
+        log_out: 'Abmelden',
+        manage_sessions: 'Sitzungen verwalten',
+        modified: 'Geändert',
+        move: 'Verschieben',
+        moving_file: 'Verschiebe %%',
+        name: 'Name',
+        name_cannot_be_empty: 'Name darf nicht leer sein.',
+        name_cannot_contain_double_period: "Name darf nicht das Zeichen '..' enthalten.",
+        name_cannot_contain_period: "Name darf nicht das Zeichen '.' enthalten.",
+        name_cannot_contain_slash: "Name darf nicht das Zeichen '/' enthalten.",
+        name_must_be_string: 'Name kann nur eine Zeichenfolge sein.',
+        name_too_long: 'Name darf nicht länger als %% Zeichen sein.',
+        new: 'Neu',
+        new_email: 'Neue E-Mail',
+        new_folder: 'Neuer Ordner',
+        new_password: 'Neues Passwort',
+        new_username: 'Neuer Benutzername',
+        no: 'Nein',
+        ok: 'OK',
+        open: 'Öffnen',
+        open_in_new_tab: 'In neuem Tab öffnen',
+        open_with: 'Öffnen mit',
+        original_name: 'Originalname',
+        original_path: 'Originalpfad',
+        password: 'Passwort',
+        password_changed: 'Passwort geändert.',
+        password_recovery_rate_limit: 'Sie haben unser Limit erreicht; bitte warten Sie ein paar Minuten. Um dies in Zukunft zu vermeiden, laden Sie die Seite nicht zu oft neu.',
+        password_recovery_token_invalid: 'Dieses Passwort-Wiederherstellungstoken ist nicht mehr gültig.',
+        password_recovery_unknown_error: 'Ein unbekannter Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.',
+        password_required: 'Passwort ist erforderlich.',
+        password_strength_error: 'Das Passwort muss mindestens 8 Zeichen lang sein und mindestens einen Großbuchstaben, einen Kleinbuchstaben, eine Zahl und ein Sonderzeichen enthalten.',
+        passwords_do_not_match: '`Neues Passwort` und `Neues Passwort bestätigen` stimmen nicht überein.',
+        paste: 'Einfügen',
+        paste_into_folder: 'In Ordner einfügen',
+        path: 'Pfad',
+        pictures: 'Bilder',
+        plural_suffix: 's',
+        preparing: 'Bereite vor...',
+        print: 'Drucken',
+        privacy: 'Datenschutz',
+        proceed_to_login: 'Zum Login fortfahren',
+        properties: 'Eigenschaften',
+        public: 'Öffentlich',
+        publish: 'Veröffentlichen',
+        publish_as_website: 'Als Webseite veröffentlichen',
+        reading_file: 'Lesen von %strong%',
+        recover_password: 'Passwort wiederherstellen',
+        refer_friends_c2a: 'Erhalten Sie 1 GB für jeden Freund, der ein Konto auf Puter erstellt und bestätigt. Ihr Freund erhält ebenfalls 1 GB!',
+        refresh: 'Aktualisieren',
+        rename: 'Umbenennen',
+        replace: 'Ersetzen',
+        replace_all: 'Alles ersetzen',
+        resend_confirmation_code: 'Bestätigungscode erneut senden',
+        restore: 'Wiederherstellen',
+        save: 'Speichern',
+        saturation: 'Sättigung',
+        save_account: 'Konto speichern',
+        save_account_to_publish: 'Bitte erstellen Sie ein Konto, um fortzufahren.',
+        save_session: 'Sitzung speichern',
+        save_session_c2a: 'Erstellen Sie ein Konto, um Ihre aktuelle Sitzung zu speichern um den Verlust Ihrer Arbeit zu verhindern.',
+        search: 'Suchen',
+        seconds: 'Sekunden',
+        security: 'Sicherheit',
+        select: 'Auswählen',
+        selected: 'ausgewählt',
+        sessions: 'Sitzungen',
+        send: 'Senden',
+        send_password_recovery_email: 'Sende eine E-Mail, um Ihr Passwort wiederherzustellen',
+        session_saved: 'Vielen Dank, dass Sie ein Konto erstellt haben. Diese Sitzung wurde gespeichert.',
+        settings: 'Einstellungen',
+        set_new_password: 'Neues Passwort festlegen',
+        share: 'Teilen',
+        share_to: 'Teilen mit',
+        shortcut_to: 'Verknüpfung zu',
+        show_hidden: 'Zeige versteckte',
+        sign_in_with_puter: 'Mit Puter anmelden',
+        sign_up: 'Registrieren',
+        size: 'Größe',
+        skip: 'Überspringen',
+        something_went_wrong: 'Etwas ist schief gelaufen.',
+        sort_by: 'Sortieren nach',
+        status: 'Status',
+        storage_puter_used: 'Verwendet von Puter',
+        taking_longer_than_usual: 'Es dauert etwas länger als gewöhnlich. Bitte warten...',
+        terms: 'Bedingungen',
+        text_document: 'Textdokument',
+        tos_fineprint: 'Durch Klicken auf \'Kostenloses Konto erstellen\' stimmen Sie den {{link=terms}}Nutzungsbedingungen{{/link}} und den {{link=privacy}}Datenschutzrichtlinien{{/link}} von Puter zu.',
+        transparency: 'Transparenz',
+        trash: 'Papierkorb',
+        two_factor: 'Zwei-Faktor-Authentifizierung',
+        two_factor_disabled: '2FA deaktiviert',
+        two_factor_enabled: '2FA aktiviert',
+        type: 'Typ',
+        type_confirm_to_delete_account: "Geben Sie 'confirm' ein, um Ihr Konto zu löschen.",
+        ui_manage_sessions: 'Sitzungsmanager',
+        ui_revoke: 'Widerrufen',
+        undo: 'Rückgängig machen',
+        unlimited: 'Unbegrenzt',
+        unzip: 'Entpacken',
+        upload: 'Hochladen',
+        upload_here: 'Hier hochladen',
+        usage: 'Speicher',
+        username: 'Benutzername',
+        username_changed: 'Benutzername erfolgreich geändert.',
+        username_required: 'Benutzername ist erforderlich.',
+        versions: 'Versionen',
+        videos: 'Videos',
+        visibility: 'Sichtbarkeit',
+        yes: 'Ja',
+        zip: 'Verpacken',
+        zipping_file: 'Verpacken von %strong%',
+
+        // === 2FA Setup ===
+        setup2fa_1_instructions: `
+            Sie können jede Authentifizierungs-App verwenden, die das Time-based One-Time Password (TOTP) Protokoll unterstützt.
+            Es gibt viele zur Auswahl, aber wenn Sie unsicher sind, ist 
+            <a target="_blank" href="https://authy.com/download">Authy</a> 
+            eine solide Wahl für Android und iOS.
+        `,
+        setup2fa_3_step_heading: 'Geben Sie den 6-stelligen Code ein',
+        setup2fa_4_instructions: `
+            Diese Wiederherstellungscodes sind die einzige Möglichkeit, auf Ihr Konto zuzugreifen, wenn Sie Ihr Telefon verlieren oder Ihre Authentifizierungs-App nicht verwenden können.
+            Stellen Sie sicher, dass Sie sie an einem sicheren Ort aufbewahren.
+        `,
+        setup2fa_5_confirmation_1: 'Ich habe meine Wiederherstellungscodes an einem sicheren Ort gespeichert',
+        setup2fa_5_confirmation_2: 'Ich bin bereit, 2FA zu aktivieren',
+
+        // === 2FA Login ===
+        login2fa_otp_title: 'Geben Sie den 2FA-Code ein',
+        login2fa_otp_instructions: 'Geben Sie den 6-stelligen Code aus Ihrer Authentifizierungs-App ein.',
+        login2fa_recovery_title: 'Geben Sie einen Wiederherstellungscode ein',
+        login2fa_recovery_instructions: 'Geben Sie einen Ihrer Wiederherstellungscodes ein, um auf Ihr Konto zuzugreifen.',
+        login2fa_use_recovery_code: 'Verwenden Sie einen Wiederherstellungscode',
+        login2fa_recovery_placeholder: 'XXXXXXXX',
+
+        'change': 'Ändern', // In English: "Change"
+        'confirm': 'Bestätigen', // In English: "Confirm"
+        'reading': 'Lesen %strong%', // In English: "Reading %strong%"
+        'writing': 'Schreiben %strong%', // In English: "Writing %strong%"
+        'unzipping': 'Entpacken %strong%', // In English: "Unzipping %strong%"
+        'sequencing': 'Sequenzierung %strong%', // In English: "Sequencing %strong%"
+        'zipping': 'Zippen %strong%', // In English: "Zipping %strong%"
+        'Editor': 'Editor', // In English: "Editor"
+        'Viewer': 'Zuschauer', // In English: "Viewer"
+        'People with access': 'Personen mit Zugriff', // In English: "People with access"
+        'Share With…': 'Teilen mit...', // In English: "Share With…"
+        'Owner': 'Eigentümer', // In English: "Owner"
+        "You can't share with yourself.": 'Du kannst nicht mit dir selbst teilen.', // In English: "You can't share with yourself."
+        'This user already has access to this item': 'Dieser Benutzer hat bereits Zugriff auf dieses Element', // In English: "This user already has access to this item"
+
+        'billing.change_payment_method': 'Ändern', // In English: "Change"
+        'billing.cancel': 'Abbrechen', // In English: "Cancel"
+        'billing.download_invoice': 'Herunterladen', // In English: "Download"
+        'billing.payment_method': 'Zahlungsmethoden', // In English: "Payment Method"
+        'billing.payment_method_updated': 'Zahlungsmethoden wurden aktualisiert!', // In English: "Payment method updated!"
+        'billing.confirm_payment_method': 'Zahlungsmethode bestätigen', // In English: "Confirm Payment Method"
+        'billing.payment_history': 'Zahlungshistorie', // In English: "Payment History"
+        'billing.refunded': 'Rückerstattung', // In English: "Refunded"
+        'billing.paid': 'Bezahlt', // In English: "Paid"
+        'billing.ok': 'Ok', // In English: "OK"
+        'billing.resume_subscription': 'Abonnement fortsetzen', // In English: "Resume Subscription"
+        'billing.subscription_cancelled': 'Dein Abonnement wurde gekündigt.', // In English: "Your subscription has been canceled."
+        'billing.subscription_cancelled_description': 'Bis zum Ende des Abrechnungszeitraums haben Sie weiterhin Zugriff auf Ihr Abonnement.', // In English: "You will still have access to your subscription until the end of this billing period."
+        'billing.offering.free': 'Kostenlos', // In English: "Free"
+        'billing.offering.pro': 'Professionell', // In English: "Professional"
+        'billing.offering.professional': 'Professionell', // In English: "Professional"
+        'billing.offering.business': 'Unternehmen', // In English: "Business"
+        'billing.cloud_storage': 'Cloud Speicher', // In English: "Cloud Storage"
+        'billing.ai_access': 'KI Zugang', // In English: "AI Access"
+        'billing.bandwidth': 'Bandbreite', // In English: "Bandwidth"
+        'billing.apps_and_games': 'Apps & Spiele', // In English: "Apps & Games"
+        'billing.upgrade_to_pro': 'Aktualisieren auf %strong%', // In English: "Upgrade to %strong%"
+        'billing.switch_to': 'Wechseln auf %strong%', // In English: "Switch to %strong%"
+        'billing.payment_setup': 'Einrichtung der Zahlung', // In English: "Payment Setup"
+        'billing.back': 'Zurück', // In English: "Back"
+        'billing.you_are_now_subscribed_to': 'Sie haben jetzt den %strong% Plan abonniert.', // In English: "You are now subscribed to %strong% tier."
+        'billing.you_are_now_subscribed_to_without_tier': 'Sie haben jetzt abonniert', // In English: "You are now subscribed"
+        'billing.subscription_cancellation_confirmation': 'Sind Sie sicher, dass Sie Ihr Abonnement kündigen möchten?', // In English: "Are you sure you want to cancel your subscription?"
+        'billing.subscription_setup': 'Abonnement Einrichtung', // In English: "Subscription Setup"
+        'billing.cancel_it': 'Abbrechen', // In English: "Cancel It"
+        'billing.keep_it': 'Behalten', // In English: "Keep It"
+        'billing.subscription_resumed': 'Ihr %strong%-Abonnement wurde fortgesetzt!', // In English: "Your %strong% subscription has been resumed!"
+        'billing.upgrade_now': 'Jetzt aktualisieren', // In English: "Upgrade Now"
+        'billing.upgrade': 'Aktualisieren', // In English: "Upgrade"
+        'billing.currently_on_free_plan': 'Sie sind derzeit im kostenlosen Abonnement.', // In English: "You are currently on the free plan."
+        'billing.download_receipt': 'Quittung herunterladen', // In English: "Download Receipt"
+        'billing.subscription_check_error': 'Bei der Überprüfung Ihres Abonnementstatus ist ein Problem aufgetreten.', // In English: "A problem occurred while checking your subscription status."
+        'billing.email_confirmation_needed': 'Ihre E-Mail wurde noch nicht bestätigt. Wir senden Ihnen jetzt einen Code zur Bestätigung.', // In English: "Your email has not been confirmed. We'll send you a code to confirm it now."
+        'billing.sub_cancelled_but_valid_until': 'Sie haben Ihr Abonnement gekündigt und es wird am Ende des Abrechnungszeitraums automatisch auf die kostenlose Version umgestellt. Es wird Ihnen nicht erneut in Rechnung gestellt, es sei denn, Sie abonnieren es erneut.', // In English: "You have cancelled your subscription and it will automatically switch to the free tier at the end of the billing period. You will not be charged again unless you re-subscribe."
+        'billing.current_plan_until_end_of_period': 'Ihr aktueller Plan bis zum Ende dieses Abrechnungszeitraums.', // In English: "Your current plan until the end of this billing period."
+        'billing.current_plan': 'Aktueller Plan', // In English: "Current plan"
+        'billing.cancelled_subscription_tier': 'Abonnement abbrechen (%%)', // In English: "Cancelled Subscription (%%)"
+        'billing.manage': 'Verwalten', // In English: "Manage"
+        'billing.limited': 'Begrenzt', // In English: "Limited"
+        'billing.expanded': 'Erweitert', // In English: "Expanded"
+        'billing.accelerated': 'Beschleunigt', // In English: "Accelerated"
+        'billing.enjoy_msg': 'Genießen Sie %% des Cloud-Speichers und weitere Vorteile.', // In English: "Enjoy %% of Cloud Storage plus other benefits."
+        'create_shortcut_s': 'Verknüpfungen erstellen', // In English: "Create Shortcuts"
+        'minimize': 'Minimieren', // In English: "Minimize"
+        'reload_app': 'App neu laden', // In English: "Reload App"
+        'publish_as_serverless_worker': 'Als Worker veröffentlichen', // In English: "Publish as Worker"
+        'used_of': '{{used}} verwendet von {{available}} ', // In English: "{{used}} used of {{available}}"
+        'worker': 'Worker', // In English: "Worker"
+        'billing.offering.basic': 'Basic', // In English: "Basic"
+        'server_timeout': 'Die Antwort des Servers hat zu lange gedauert. Bitte versuchen Sie es erneut.', // In English: "The server took too long to respond. Please try again."
+        'signup_error': 'Bei der Anmeldung ist ein Fehler aufgetreten. Versuchen Sie es bitte noch einmal.', // In English: "An error occurred during signup. Please try again."
+        'alert_error_title': 'Fehler', // In English: "Error!"
+        'alert_warning_title': 'Warnung', // In English: "Warning!"
+        'alert_info_title': 'Info', // In English: "Info"
+        'alert_success_title': 'Erfolg!', // In English: "Success!"
+        'alert_confirm_title': 'Sind Sie sicher?', // In English: "Are you sure?"
+        'alert_yes': 'Ja', // In English: "Yes"
+        'alert_no': 'Nein', // In English: "No"
+        'alert_retry': 'Wiederholen', // In English: "Retry"
+        'alert_cancel': 'Abbrechen', // In English: "Cancel"
+        'signup_confirm_password': 'Passwort bestätigen', // In English: "Confirm Password"
+        'login_email_username_required': 'E-Mail oder Benutzername ist erforderlich', // In English: "Email or username is required"
+        'login_password_required': 'Passwort erforderlich', // In English: "Password is required"
+        'window_title_open': 'Öffnen', // In English: "Open"
+        'window_title_change_password': 'Kennwort ändern', // In English: "Change Password"
+        'window_title_select_font': 'Schriftart auswählen…', // In English: "Select font…"
+        'window_title_set_new_password': 'Neues Passwort festlegen', // In English: "Set New Password"
+        'window_title_publish_website': 'Website veröffentlichen', // In English: "Publish Website"
+        'window_title_publish_worker': 'Veröffentlichungsmitarbeiter', // In English: "Publish Worker"
+        'window_title_authenticating': 'Authentifizierung...', // In English: "Authenticating..."
+        'item_shared_by_you': 'Sie haben diesen Artikel mit mindestens einem anderen Benutzer geteilt.', // In English: "You have shared this item with at least one other user."
+        'item_shortcut': 'Verknüpfung', // In English: "Shortcut"
+        'item_associated_websites': 'Zugehörige Website', // In English: "Associated website"
+        'item_associated_websites_plural': 'Zugehörige Websites', // In English: "Associated websites"
+        'no_suitable_apps_found': 'Keine passenden Apps gefunden', // In English: "No suitable apps found"
+        'window_click_to_go_back': 'Klicken Sie hier, um zurückzugehen.', // In English: "Click to go back."
+        'window_click_to_go_forward': 'Klicken Sie, um fortzufahren.', // In English: "Click to go forward."
+        'window_click_to_go_up': 'Klicken Sie, um ein Verzeichnis nach oben zu gehen.', // In English: "Click to go one directory up."
+        'window_title_puter': 'Puter', // In English: "Puter"
+        'window_folder_empty': 'Dieser Ordner ist leer', // In English: "This folder is empty"
+    },
+};
+
+export default de;

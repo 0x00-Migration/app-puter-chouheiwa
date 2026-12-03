@@ -1,0 +1,15 @@
+export {
+  hash,
+  compare,
+  genSalt,
+  genSaltSync,
+  hashSync,
+  compareSync,
+  getRounds,
+  getSalt,
+  truncates,
+  setRandomFallback,
+  encodeBase64,
+  decodeBase64,
+  default,
+} from 'bcryptjs';
