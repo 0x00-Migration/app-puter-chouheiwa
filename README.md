@@ -12,7 +12,7 @@ See the respective LICENSE files. Upstream business JavaScript is unmodified.
 
 ## Install and build (Linux x86_64)
 
-Install Bun 1.4.5, Node.js 22 or newer, npm, curl, tar and zstd. Then:
+Install Bun 1.4.5, Node.js 24.21.0, npm, curl, tar and zstd. Then:
 
 ```sh
 bash scripts/install-acdev-1.2.3.sh
