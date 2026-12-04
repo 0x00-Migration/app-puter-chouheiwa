@@ -89,6 +89,29 @@ acdev action puter share_file '{"path":"/<user>/Desktop/action-demo/notes.txt","
 Verify results through the Files UI or the native SDK (`readdir`/`stat`/
 `read`), and confirm the recipient can read but not write the shared file.
 
+### Action ↔ core-task acceptance table
+
+Under the official evaluation stance, third-party app pages may expose an empty
+`look` semantic tree (a platform limitation); the declared **Actions are the
+agent-operation acceptance path** (the 总管 selects and calls them as Tools).
+Each action below maps to a core task, with test data, expected output and the
+permission/approval boundary. `<user>` is the signed-in account, `<other>` a
+second real account; paths are canonical absolute Puter paths.
+
+| Action / core task | Test data | Expected output | Permission / approval boundary |
+| --- | --- | --- | --- |
+| `create_folder` — core 2 (desktop folder) | `parent:/<user>/Desktop`, `name:action-demo`; then repeat the same call | first call `{ok:true,output.entry}` with real `uid/name/path/is_dir:true`; repeat `{error:{code:"already_exists"}}`; missing parent → `not_found`; relative/traversal parent → `invalid_input` | reuse the signed-in session's FS ACLs; `risky` → in a guest the system agent reviews `app.operate` (auto-allow by rule or human confirm); no write outside the caller's authorized paths |
+| `write_text_file` — core 2/3 (file bytes + editor save) | `path:/<user>/Desktop/action-demo/notes.txt`, `content:"你好，Puter\r\n"` (BOM/CRLF); repeat without `overwrite`; repeat with `overwrite:true` | first `{ok:true,output:{entry,overwritten:false,read_back_verified:true}}` and stored bytes equal the input (BOM/CRLF preserved, size matches); repeat without overwrite → `already_exists` (bytes unchanged); with overwrite → `overwritten:true,read_back_verified:true`; NUL/unpaired-surrogate/>2 MiB → `invalid_input` | `destructive` → guest system confirm (allow produces the write, deny leaves bytes unchanged); writes refuse existing files unless explicit `overwrite:true`; cross-user/readonly target → `permission_denied` |
+| `share_file` — sharing capability | `path:/<user>/Desktop/action-demo/notes.txt`, `username:<other>`, `mode:read` | `{ok:true,output.share:{uid,mode:"read",recipient:<other>}}`; `<other>` can `read` the file; `<other>` write/delete → backend 403 → `permission_denied`; the built-in editor opened by `<other>` on the shared file refuses save while original bytes stay unchanged; self-share → `invalid_input`; directory → `invalid_input` | `risky` → guest `app.operate` review; grants only the requested mode (`read` is read-only); the recipient's own session ACLs enforce read-only, never the caller's arguments |
+
+Negative/ACL coverage common to all three: `invalid_input` (bad args/path/name),
+`not_found` (missing target), `already_exists` (duplicate), `permission_denied`
+(cross-user or read-only write/delete), `unauthenticated` (no/expired session).
+In a guest an accepted call returns `untrusted:true`; on a host session
+`approved:false`. Risky/destructive calls that the system policy leaves to a
+person produce a real system confirm page; allow/deny there is part of the
+acceptance and must be exercised with the confirm page's own semantic refs.
+
 ## Real UI acceptance
 
 Use `acdev inspect`, current element refs with `acdev act`, and `acdev shot`.
