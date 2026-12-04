@@ -5,7 +5,137 @@
   "icon": "application-x-executable",
   "entry": "/",
   "multiple": true,
-  "capabilities": {},
+  "capabilities": { "open": ["puter"] },
+  "actions": [
+    {
+      "name": "create_folder",
+      "description": "Create a new folder inside an existing parent directory in the signed-in user's Puter file system. Fails when the parent does not exist or an item with the same name already exists; it never overwrites or deduplicates. Returns the created directory entry (uid, name, path, size, timestamps).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["parent", "name"],
+        "properties": {
+          "parent": {
+            "type": "string",
+            "description": "Canonical absolute path of the existing parent directory, e.g. /alice/Desktop. No relative paths, traversal or trailing slash."
+          },
+          "name": {
+            "type": "string",
+            "description": "New folder name: 1-255 characters, no /, \\ or NUL, not . or .."
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["entry"],
+        "properties": {
+          "entry": {
+            "type": "object",
+            "description": "The real created directory entry, read back from the backend.",
+            "properties": {
+              "uid": { "type": "string" },
+              "name": { "type": "string" },
+              "path": { "type": "string" },
+              "is_dir": { "type": "boolean" },
+              "size": { "type": ["number", "null"] },
+              "created": { "type": ["number", "null"] },
+              "modified": { "type": ["number", "null"] }
+            }
+          }
+        }
+      },
+      "annotations": { "readOnly": false, "destructive": false, "toolRisk": "risky" }
+    },
+    {
+      "name": "write_text_file",
+      "description": "Save UTF-8 text (max 2 MiB, no NUL) to a file in the signed-in user's Puter file system. Creates a new file by default and refuses to touch an existing one unless overwrite:true is passed explicitly, which replaces its content. Reads the stored bytes back to verify them and returns the real entry (uid, size, modified).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "content"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Canonical absolute file path, e.g. /alice/Desktop/notes.txt. The parent directory must exist."
+          },
+          "content": {
+            "type": "string",
+            "description": "UTF-8 text to store, at most 2 MiB encoded, no NUL characters. BOM and CRLF are preserved exactly as given."
+          },
+          "overwrite": {
+            "type": "boolean",
+            "description": "Default false. Only an explicit true allows replacing an existing file's content.",
+            "default": false
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["entry", "overwritten", "read_back_verified"],
+        "properties": {
+          "entry": {
+            "type": "object",
+            "description": "The real stored file entry after the write, read back from the backend.",
+            "properties": {
+              "uid": { "type": "string" },
+              "name": { "type": "string" },
+              "path": { "type": "string" },
+              "is_dir": { "type": "boolean" },
+              "size": { "type": ["number", "null"] },
+              "created": { "type": ["number", "null"] },
+              "modified": { "type": ["number", "null"] }
+            }
+          },
+          "overwritten": { "type": "boolean", "description": "True when an existing file was replaced." },
+          "read_back_verified": { "type": "boolean", "description": "True when the stored bytes matched the written bytes exactly." }
+        }
+      },
+      "annotations": { "readOnly": false, "destructive": true, "toolRisk": "destructive" }
+    },
+    {
+      "name": "share_file",
+      "description": "Share a file with another existing Puter user by username. mode read (the default) grants read-only access; write grants edit access. Fails for unknown recipients, missing files, directories, sharing with yourself, or when the caller lacks permission. Returns the created share.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "username"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Canonical absolute path of the file to share, e.g. /alice/Desktop/notes.txt."
+          },
+          "username": {
+            "type": "string",
+            "description": "Recipient's existing Puter username (letters, digits, underscore; not an email, not yourself)."
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["read", "write"],
+            "description": "Access granted to the recipient. Default read (read-only).",
+            "default": "read"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["share"],
+        "properties": {
+          "share": {
+            "type": "object",
+            "description": "The share the backend actually created.",
+            "properties": {
+              "uid": { "type": "string" },
+              "mode": { "type": "string", "enum": ["read", "write"] },
+              "path": { "type": "string" },
+              "entryUid": { "type": "string" },
+              "recipient": { "type": "string" }
+            }
+          }
+        }
+      },
+      "annotations": { "readOnly": false, "destructive": false, "toolRisk": "risky" }
+    }
+  ],
   "backend": {
     "entry": "backend/entry.js",
     "port": 4100,
@@ -17,6 +147,7 @@
       "vendor/puter",
       "compat",
       "integration/editor",
+      "integration/actions",
       "node_modules/bcryptjs"
     ]
   }

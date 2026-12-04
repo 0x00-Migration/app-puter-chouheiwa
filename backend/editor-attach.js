@@ -70,4 +70,17 @@ function start() {
 }
 if (document.body) start(); else document.addEventListener('DOMContentLoaded', start, { once: true });
 window.addEventListener('pagehide', () => { for (const frame of bindings.keys()) cleanup(frame); });
+// Register the declared acdev actions in this trusted GUI page. Handlers
+// resolve window.puter at call time, so registration never waits for login.
+(async () => {
+    try {
+        const [{ actions }, mod] = await Promise.all([
+            import('acde:actions'),
+            import(location.origin + '/builtin/actions/puter-actions.js'),
+        ]);
+        for (const name of ['create_folder', 'write_text_file', 'share_file']) {
+            actions.handle(name, mod.puterAction(name));
+        }
+    } catch (error) { console.warn('Puter action registration failed:', error?.message ?? 'unknown error'); }
+})();
 })();

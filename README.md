@@ -54,6 +54,41 @@ the base manifest. CI uses the same commands and archives `.acde`.
 - Text is limited to 2 MiB valid UTF-8. Existing BOM and line endings are retained.
   Failed saves retain the text and require an explicit reread before another save.
 
+## Actions (总管)
+
+The app declares three acdev actions (`acde.apps[].actions` in
+`acde.config.jsonc`). Handlers live in `integration/actions/puter-actions.js`,
+are registered by the trusted GUI preload (`backend/editor-attach.js`) through
+the official `acde:actions` `handle`, and reuse the signed-in GUI's
+authenticated Puter SDK, so the existing session, FS ACLs and path
+authorization apply to every call. They ship in the package through
+`backend.files` and the `/builtin/actions/` asset mapping. Calls return
+`{ok:true,output}` or `{error:{code,message}}`; local `acdev action` results
+carry `approved:false` because a host session has no system agent.
+
+| Action | Purpose | Parameters | Risk |
+| --- | --- | --- | --- |
+| `create_folder` | Create a folder in an existing parent directory; refuses duplicates, returns the real entry | `parent` (absolute dir path), `name` (1–255 chars, no `/` `\` NUL) | risky |
+| `write_text_file` | Save UTF-8 text (≤2 MiB, no NUL, BOM/CRLF preserved); refuses existing files unless `overwrite:true`; reads bytes back to verify | `path` (absolute file path), `content` (string), `overwrite` (boolean, default false) | destructive |
+| `share_file` | Share a file with another existing user; `read` is read-only | `path` (absolute file path), `username`, `mode` (`read` default, or `write`) | risky |
+
+Error codes: `invalid_input`, `unauthenticated`, `not_found`,
+`already_exists`, `permission_denied`, `operation_failed`, `cancelled`.
+
+Reproducible local verification (after `bun run build`, with a signed-in
+synthetic account created in the UI of `acdev dev .acde`):
+
+```sh
+acdev action puter create_folder '{"parent":"/<user>/Desktop","name":"action-demo"}'
+acdev action puter write_text_file '{"path":"/<user>/Desktop/action-demo/notes.txt","content":"你好，Puter\r\n"}'
+acdev action puter write_text_file '{"path":"/<user>/Desktop/action-demo/notes.txt","content":"again"}'   # already_exists
+acdev action puter write_text_file '{"path":"/<user>/Desktop/action-demo/notes.txt","content":"再次保存\r\n","overwrite":true}'
+acdev action puter share_file '{"path":"/<user>/Desktop/action-demo/notes.txt","username":"<other-user>","mode":"read"}'
+```
+
+Verify results through the Files UI or the native SDK (`readdir`/`stat`/
+`read`), and confirm the recipient can read but not write the shared file.
+
 ## Real UI acceptance
 
 Use `acdev inspect`, current element refs with `acdev act`, and `acdev shot`.
@@ -74,7 +109,8 @@ Do not substitute SDK calls for the following UI operations.
    iframe controls through its parent semantic tree; focus the iframe ref and
    use Tab and keyboard input, never screen coordinates.
 4. In a real host desktop session open two native Puter windows using
-   `apps.open('puter', null, {newWindow: true})`. Check different window IDs,
+   `apps.open('puter', null, {newWindow: true})` (the manifest declares
+   `open: ["puter"]` for this). Check different window IDs,
    one backend process, and real `item.*`/`cache.updated` events and rendered
    updates in the other window. Stop the whole session and restart to verify
    the account and edited file bytes remain.

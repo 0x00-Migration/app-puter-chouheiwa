@@ -17,5 +17,6 @@ manifest.acde.apps[0].window = { preload: '/app/puter/editor-attach.js' };
 // Share one process/socket/database across all native windows.
 manifest.acde.apps[0].backend.lifetime = 'app';
 manifest.acde.assets['/builtin/editor/'] = ['backend/integration/editor'];
+manifest.acde.assets['/builtin/actions/'] = ['backend/integration/actions'];
 writeFileSync(path, JSON.stringify(manifest, null, 2) + '\n');
 run(['check', '.acde', '--platform', 'linux']);
