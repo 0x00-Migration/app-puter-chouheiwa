@@ -78,7 +78,7 @@ window.addEventListener('pagehide', () => { for (const frame of bindings.keys())
 // Register the declared acdev actions in this trusted GUI page. Handlers
 // resolve window.puter at call time, so registration never waits for login.
 (async () => {
-    const names = ['create_folder', 'write_text_file', 'share_file'];
+    const names = ['get_current_user', 'create_folder', 'write_text_file', 'share_file'];
     try {
         const [{ actions }, mod] = await Promise.all([
             import('acde:actions'),

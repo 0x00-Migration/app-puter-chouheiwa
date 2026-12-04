@@ -82,13 +82,31 @@ const entryOf = item => ({
 
 const equalBytes = (a, b) => a.length === b.length && a.every((byte, i) => byte === b[i]);
 
+async function getCurrentUser(args, call, host) {
+    checkArgs(args, []);
+    const sdk = requireSdk(host);
+    if (call?.signal?.aborted) return err('cancelled', 'The action was cancelled.');
+    const user = await sdk.auth.getUser();
+    const username = user?.username;
+    if (typeof username !== 'string' || !username)
+        fail('unauthenticated', 'The Puter session is not signed in or has expired.');
+    return ok({ username, home: `/${username}`, desktop: `/${username}/Desktop` });
+}
+
 async function createFolder(args, call, host) {
     checkArgs(args, ['parent', 'name']);
     const parent = checkPath(args.parent, 'parent');
     const name = checkName(args.name);
     const sdk = requireSdk(host);
     if (call?.signal?.aborted) return err('cancelled', 'The action was cancelled.');
-    const parentItem = await sdk.fs.stat({ path: parent });
+    let parentItem;
+    try { parentItem = await sdk.fs.stat({ path: parent }); }
+    catch (e) {
+        const mapped = mapError(e);
+        if (mapped.error.code === 'not_found')
+            fail('not_found', 'The parent directory does not exist in Puter. Call get_current_user to get the signed-in user\'s real home and Desktop paths.');
+        fail(mapped.error.code, mapped.error.message);
+    }
     if (!parentItem.is_dir) fail('invalid_input', 'parent is not a directory.');
     const fullPath = parent === '/' ? `/${name}` : `${parent}/${name}`;
     // The backend mkdir is idempotent for an existing directory; refuse
@@ -164,6 +182,7 @@ async function shareFile(args, call, host) {
 /** Wrap one declared action for registration on this trusted GUI page. */
 export function puterAction(name, host = window) {
     const handlers = {
+        get_current_user: getCurrentUser,
         create_folder: createFolder,
         write_text_file: writeTextFile,
         share_file: shareFile,

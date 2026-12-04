@@ -68,6 +68,7 @@ carry `approved:false` because a host session has no system agent.
 
 | Action | Purpose | Parameters | Risk |
 | --- | --- | --- | --- |
+| `get_current_user` | Return the signed-in Puter username, home and Desktop paths so agents can build correct paths (the Puter FS is separate from the OS FS) | none | readOnly |
 | `create_folder` | Create a folder in an existing parent directory; refuses duplicates, returns the real entry | `parent` (absolute dir path), `name` (1–255 chars, no `/` `\` NUL) | risky |
 | `write_text_file` | Save UTF-8 text (≤2 MiB, no NUL, BOM/CRLF preserved); refuses existing files unless `overwrite:true`; reads bytes back to verify | `path` (absolute file path), `content` (string), `overwrite` (boolean, default false) | destructive |
 | `share_file` | Share a file with another existing user; `read` is read-only | `path` (absolute file path), `username`, `mode` (`read` default, or `write`) | risky |
@@ -79,6 +80,7 @@ Reproducible local verification (after `bun run build`, with a signed-in
 synthetic account created in the UI of `acdev dev .acde`):
 
 ```sh
+acdev action puter get_current_user '{}'
 acdev action puter create_folder '{"parent":"/<user>/Desktop","name":"action-demo"}'
 acdev action puter write_text_file '{"path":"/<user>/Desktop/action-demo/notes.txt","content":"你好，Puter\r\n"}'
 acdev action puter write_text_file '{"path":"/<user>/Desktop/action-demo/notes.txt","content":"again"}'   # already_exists
@@ -100,11 +102,12 @@ second real account; paths are canonical absolute Puter paths.
 
 | Action / core task | Test data | Expected output | Permission / approval boundary |
 | --- | --- | --- | --- |
-| `create_folder` — core 2 (desktop folder) | `parent:/<user>/Desktop`, `name:action-demo`; then repeat the same call | first call `{ok:true,output.entry}` with real `uid/name/path/is_dir:true`; repeat `{error:{code:"already_exists"}}`; missing parent → `not_found`; relative/traversal parent → `invalid_input` | reuse the signed-in session's FS ACLs; `risky` → in a guest the system agent reviews `app.operate` (auto-allow by rule or human confirm); no write outside the caller's authorized paths |
+| `get_current_user` — path discovery for all file tasks | `{}` while signed in; then signed out | `{ok:true,output:{username,home:"/<user>",desktop:"/<user>/Desktop"}}` matching the real session; signed out → `unauthenticated` | `readOnly`; reads only the caller's own session identity, changes nothing |
+| `create_folder` — core 2 (desktop folder) | `parent:/<user>/Desktop`, `name:action-demo`; then repeat the same call | first call `{ok:true,output.entry}` with real `uid/name/path/is_dir:true`; repeat `{error:{code:"already_exists"}}`; missing parent → `not_found` (message points to `get_current_user`); relative/traversal parent → `invalid_input` | reuse the signed-in session's FS ACLs; `risky` → in a guest the system agent reviews `app.operate` (auto-allow by rule or human confirm); no write outside the caller's authorized paths |
 | `write_text_file` — core 2/3 (file bytes + editor save) | `path:/<user>/Desktop/action-demo/notes.txt`, `content:"你好，Puter\r\n"` (BOM/CRLF); repeat without `overwrite`; repeat with `overwrite:true` | first `{ok:true,output:{entry,overwritten:false,read_back_verified:true}}` and stored bytes equal the input (BOM/CRLF preserved, size matches); repeat without overwrite → `already_exists` (bytes unchanged); with overwrite → `overwritten:true,read_back_verified:true`; NUL/unpaired-surrogate/>2 MiB → `invalid_input` | `destructive` → guest system confirm (allow produces the write, deny leaves bytes unchanged); writes refuse existing files unless explicit `overwrite:true`; cross-user/readonly target → `permission_denied` |
 | `share_file` — sharing capability | `path:/<user>/Desktop/action-demo/notes.txt`, `username:<other>`, `mode:read` | `{ok:true,output.share:{uid,mode:"read",recipient:<other>}}`; `<other>` can `read` the file; `<other>` write/delete → backend 403 → `permission_denied`; the built-in editor opened by `<other>` on the shared file refuses save while original bytes stay unchanged; self-share → `invalid_input`; directory → `invalid_input` | `risky` → guest `app.operate` review; grants only the requested mode (`read` is read-only); the recipient's own session ACLs enforce read-only, never the caller's arguments |
 
-Negative/ACL coverage common to all three: `invalid_input` (bad args/path/name),
+Negative/ACL coverage common to the three file actions: `invalid_input` (bad args/path/name),
 `not_found` (missing target), `already_exists` (duplicate), `permission_denied`
 (cross-user or read-only write/delete), `unauthenticated` (no/expired session).
 In a guest an accepted call returns `untrusted:true`; on a host session

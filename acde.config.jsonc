@@ -8,8 +8,27 @@
   "capabilities": { "open": ["puter"] },
   "actions": [
     {
+      "name": "get_current_user",
+      "description": "Return the Puter user currently signed in to the app window: username, home directory path and Desktop path inside the Puter file system. Read-only. Call this first whenever a task needs Puter paths: the Puter file system is the app's own storage, separate from the OS file system, so bash or local file tools cannot see or change it and guessing usernames fails. Fails with unauthenticated when nobody is signed in.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["username", "home", "desktop"],
+        "properties": {
+          "username": { "type": "string", "description": "The signed-in Puter username." },
+          "home": { "type": "string", "description": "Absolute home directory path, /<username>." },
+          "desktop": { "type": "string", "description": "Absolute Desktop directory path, /<username>/Desktop." }
+        }
+      },
+      "annotations": { "readOnly": true, "destructive": false, "toolRisk": "readOnly" }
+    },
+    {
       "name": "create_folder",
-      "description": "Create a new folder inside an existing parent directory in the signed-in user's Puter file system. Fails when the parent does not exist or an item with the same name already exists; it never overwrites or deduplicates. Returns the created directory entry (uid, name, path, size, timestamps).",
+      "description": "Create a new folder in the signed-in user's Puter file system (the app's own storage shown in the Puter window, not the OS file system: bash mkdir or other local file tools do not create Puter folders, so folder tasks in Puter must use this action). Call get_current_user first to get the real username and home/Desktop paths. Fails when the parent does not exist or an item with the same name already exists; it never overwrites or deduplicates. Returns the created directory entry (uid, name, path, size, timestamps).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -17,7 +36,7 @@
         "properties": {
           "parent": {
             "type": "string",
-            "description": "Canonical absolute path of the existing parent directory, e.g. /alice/Desktop. No relative paths, traversal or trailing slash."
+            "description": "Canonical absolute path of the existing parent directory inside Puter, e.g. /<username>/Desktop with the real username from get_current_user. No relative paths, traversal or trailing slash."
           },
           "name": {
             "type": "string",
@@ -48,7 +67,7 @@
     },
     {
       "name": "write_text_file",
-      "description": "Save UTF-8 text (max 2 MiB, no NUL) to a file in the signed-in user's Puter file system. Creates a new file by default and refuses to touch an existing one unless overwrite:true is passed explicitly, which replaces its content. Reads the stored bytes back to verify them and returns the real entry (uid, size, modified).",
+      "description": "Save UTF-8 text (max 2 MiB, no NUL) to a file in the signed-in user's Puter file system (the app's own storage, not the OS file system: writing local files with bash does not save anything in Puter, so text-file tasks in Puter must use this action). Call get_current_user first to get the real username and home/Desktop paths. Creates a new file by default and refuses to touch an existing one unless overwrite:true is passed explicitly, which replaces its content. Reads the stored bytes back to verify them and returns the real entry (uid, size, modified).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -56,7 +75,7 @@
         "properties": {
           "path": {
             "type": "string",
-            "description": "Canonical absolute file path, e.g. /alice/Desktop/notes.txt. The parent directory must exist."
+            "description": "Canonical absolute file path inside Puter, e.g. /<username>/Desktop/notes.txt with the real username from get_current_user. The parent directory must exist."
           },
           "content": {
             "type": "string",
@@ -94,7 +113,7 @@
     },
     {
       "name": "share_file",
-      "description": "Share a file with another existing Puter user by username. mode read (the default) grants read-only access; write grants edit access. Fails for unknown recipients, missing files, directories, sharing with yourself, or when the caller lacks permission. Returns the created share.",
+      "description": "Share a file from the signed-in user's Puter file system with another existing Puter user by username (Puter's own sharing, not OS permissions; this action is the only way to share Puter files). Call get_current_user first to get the real username and home/Desktop paths. mode read (the default) grants read-only access; write grants edit access. Fails for unknown recipients, missing files, directories, sharing with yourself, or when the caller lacks permission. Returns the created share.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -102,7 +121,7 @@
         "properties": {
           "path": {
             "type": "string",
-            "description": "Canonical absolute path of the file to share, e.g. /alice/Desktop/notes.txt."
+            "description": "Canonical absolute path of the file to share inside Puter, e.g. /<username>/Desktop/notes.txt with the real username from get_current_user."
           },
           "username": {
             "type": "string",
