@@ -74,6 +74,50 @@ function buildRouteTable(app) {
     return routes;
 }
 
+const PRELOAD_SCRIPT = '<script type="module" src="/app/puter/editor-attach.js"></script>';
+
+// Buffer the GUI HTML response and append the trusted preload as a main-world
+// module script. Only text/html is touched; other responses pass through.
+function injectPreloadScript(res) {
+    if (!res || res.__preloadInjected) return;
+    res.__preloadInjected = true;
+    let isHtml = false;
+    const chunks = [];
+    const detectHtml = () => {
+        if (isHtml) return true;
+        const ct = res.getHeader?.('content-type');
+        if (typeof ct === 'string' && ct.includes('text/html')) { isHtml = true; res.removeHeader?.('content-length'); }
+        return isHtml;
+    };
+    const origWriteHead = res.writeHead;
+    const origWrite = res.write;
+    const origEnd = res.end;
+    res.writeHead = function (status, ...args) {
+        const headers = (args.length && typeof args[0] === 'object' ? args[0] : args[1]) || {};
+        const ct = headers['content-type'] ?? headers['Content-Type'] ?? res.getHeader?.('content-type');
+        isHtml = typeof ct === 'string' && ct.includes('text/html');
+        if (isHtml) {
+            delete headers['content-length'];
+            delete headers['Content-Length'];
+            res.removeHeader?.('content-length');
+        }
+        return origWriteHead.call(this, status, ...args);
+    };
+    res.write = function (chunk, ...args) {
+        if (detectHtml() && chunk) { chunks.push(Buffer.from(chunk)); return true; }
+        return origWrite.call(this, chunk, ...args);
+    };
+    res.end = function (chunk, ...args) {
+        if (detectHtml()) {
+            if (chunk) chunks.push(Buffer.from(chunk));
+            let body = Buffer.concat(chunks).toString('utf8');
+            body = body.includes('</body>') ? body.replace('</body>', PRELOAD_SCRIPT + '</body>') : body + PRELOAD_SCRIPT;
+            return origEnd.call(this, body, ...args);
+        }
+        return origEnd.call(this, chunk, ...args);
+    };
+}
+
 export function installTransportAdapter({ packageRoot, domain, origin, fauxqsPort }) {
     const originUrl = new URL(origin);
     const rootHost = domain;
@@ -255,6 +299,15 @@ export function installTransportAdapter({ packageRoot, domain, origin, fauxqsPor
                     }
                     req.headers.host = event === 'upgrade' ? rootHost : hostFor(req);
                     delete req.headers['x-forwarded-host'];
+                    // The guest engine imports window.preload outside the page's
+                    // main world, so the trusted preload (action registration +
+                    // editor binding) never runs there. Inject it as a document
+                    // module script on the GUI HTML so it runs in the main world
+                    // on every runtime; the preload guards against double run.
+                    if (event === 'request' && (req.method ?? 'GET').toLowerCase() === 'get' &&
+                        req.headers.host === rootHost && (path === '/' || path === '/index.html')) {
+                        injectPreloadScript(evArgs[1]);
+                    }
                 }
             }
             return origEmit.call(this, event, ...evArgs);

@@ -1,6 +1,11 @@
 // Bind only the migration-owned app to the resolved launch item recorded by
 // trusted UIWindow. URL parameters are checked, never used as authorization.
 (() => {
+// The guest engine does not run window.preload in the page's main world, so
+// the transport adapter also injects this module as a document script. Guard
+// against running twice where the preload does execute (host dev session).
+if (globalThis.__puterAttachStarted) return;
+globalThis.__puterAttachStarted = true;
 // The GUI already owns the authenticated same-origin Socket.IO connection.
 // Opt out of the SDK's separate default-cloud connection before SDK startup.
 globalThis.puter_socket_enabled = false;
@@ -73,14 +78,26 @@ window.addEventListener('pagehide', () => { for (const frame of bindings.keys())
 // Register the declared acdev actions in this trusted GUI page. Handlers
 // resolve window.puter at call time, so registration never waits for login.
 (async () => {
+    const names = ['create_folder', 'write_text_file', 'share_file'];
     try {
         const [{ actions }, mod] = await Promise.all([
             import('acde:actions'),
             import(location.origin + '/builtin/actions/puter-actions.js'),
         ]);
-        for (const name of ['create_folder', 'write_text_file', 'share_file']) {
-            actions.handle(name, mod.puterAction(name));
+        // The guest engine imports this preload before the page's acde runtime
+        // has populated the declared-action set, so handle() throws "not an
+        // action this app declares" until the document is ready. Retry until
+        // every handler is accepted; on the host the first attempt succeeds.
+        const deadline = Date.now() + 60000;
+        const remaining = new Set(names);
+        while (remaining.size && Date.now() < deadline) {
+            for (const name of [...remaining]) {
+                try { actions.handle(name, mod.puterAction(name)); remaining.delete(name); }
+                catch { /* declarations not ready yet; retry */ }
+            }
+            if (remaining.size) await new Promise(resolve => setTimeout(resolve, 250));
         }
+        if (remaining.size) console.warn('Puter action registration timed out:', [...remaining].join(', '));
     } catch (error) { console.warn('Puter action registration failed:', error?.message ?? 'unknown error'); }
 })();
 })();
