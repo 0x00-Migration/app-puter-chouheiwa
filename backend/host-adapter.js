@@ -76,6 +76,18 @@ function buildRouteTable(app) {
 
 const PRELOAD_SCRIPT = '<script type="module" src="/app/puter/editor-attach.js"></script>';
 
+// Sizzle (bundled in upstream jQuery) enables its querySelectorAll path only
+// when the method stringifies as native code. The guest runtime implements DOM
+// methods in JS, so Sizzle falls back to its own tokenizer, which rejects the
+// case-insensitive attribute flag ("[data-path=... i]") used by Puter's trash
+// UI and breaks delete-to-trash. Run before the classic jQuery script: mark
+// querySelectorAll as native for that detection, but only after proving the
+// runtime actually supports the i-flag selector.
+const QSA_DETECT_SCRIPT = '<script>(function(){var q=document.querySelectorAll;' +
+    'if(!q||/\\[native code\\]/.test(String(q)))return;' +
+    'try{q.call(document,\'[data-path="" i]\')}catch(e){return}' +
+    'q.toString=function(){return "function querySelectorAll() { [native code] }"}})();</script>';
+
 // Buffer the GUI HTML response and append the trusted preload as a main-world
 // module script. Only text/html is touched; other responses pass through.
 function injectPreloadScript(res) {
@@ -111,6 +123,9 @@ function injectPreloadScript(res) {
         if (detectHtml()) {
             if (chunk) chunks.push(Buffer.from(chunk));
             let body = Buffer.concat(chunks).toString('utf8');
+            body = /<head[^>]*>/i.test(body)
+                ? body.replace(/<head[^>]*>/i, (m) => m + QSA_DETECT_SCRIPT)
+                : QSA_DETECT_SCRIPT + body;
             body = body.includes('</body>') ? body.replace('</body>', PRELOAD_SCRIPT + '</body>') : body + PRELOAD_SCRIPT;
             return origEnd.call(this, body, ...args);
         }
