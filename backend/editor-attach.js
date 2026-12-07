@@ -70,6 +70,7 @@ function scan() {
     document.querySelectorAll('.window-app-iframe').forEach(frame => void attach(frame));
 }
 function start() {
+    import(location.origin + '/builtin/editor/file-tools.js').then(mod => mod.mountFileTools()).catch(() => console.warn('File tools failed to load'));
     new MutationObserver(scan).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['src', 'data-file_uid'] });
     scan();
 }

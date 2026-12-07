@@ -14,7 +14,7 @@
     "probe": "bun backend/probe-compat.js && bun backend/probe-sqlite-client.js",
     "test": "bun backend/test-functional.js",
     "test:persistence": "bun backend/test-persistence.js",
-    "check": "bun run wire && bun run probe && acdev check --platform linux",
+    "check": "bun run wire && bun run probe && bun test integration/editor/file-tools.test.js && acdev check --platform linux",
     "build": "bun run wire && bun run build:gui && bun run build:sdk && bun backend/build-package.js"
   },
   "devDependencies": {

@@ -54,9 +54,65 @@ the base manifest. CI uses the same commands and archives `.acde`.
 - Text is limited to 2 MiB valid UTF-8. Existing BOM and line endings are retained.
   Failed saves retain the text and require an explicit reread before another save.
 
+## File tools
+
+The **文件工具** button opens a single-window, read-only panel with named inputs
+and buttons in the main document. It uses the signed-in Puter SDK and its normal
+file ACLs. Enter an absolute **Puter** file path, not an operating-system path.
+Each file is limited to 2 MiB. Analysis runs in the local page without external
+services, and none of these tools writes or shares a file. Closing the panel
+discards its inputs and results; reopening reads the current file again.
+Signing out clears the panel. Errors appear in the named status region.
+
+These are four separate tools implemented in `integration/editor/file-tools.js`:
+
+| Tool / purpose | Inputs and synthetic test data | Expected result and reproduction |
+| --- | --- | --- |
+| **SHA-256 校验** — verify a downloaded file against a published digest | Create `abc.txt` containing exactly `abc` (no newline). Enter its path and expected digest `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`. | Click SHA-256 校验: 3 bytes, matching digest and 校验一致. Replace the expected digest with 64 zeroes: 校验不一致. Invalid digest syntax reports an error. Binary files are supported. |
+| **文本差异比较** — review changes between two text revisions | `before.txt` contains `one\ntwo\n`; `after.txt` contains `one\nthree\n`. Enter both paths. | Click 文本差异比较: one added line `three`, one removed line `two`, with each file's line numbers. Comparing a file to itself reports identical contents. UTF-8 only, at most 1000 lines per file; CRLF differences are retained and CR is shown as ␍. |
+| **JSON 检查与查询** — validate a configuration and inspect a nested value | `config.json` contains `{"items":[{"name":"你好"}],"a/b":null}`. Enter its path and JSON Pointer `/items/0/name`. | Click JSON 检查与查询: valid JSON, type string, value `"你好"`. Empty pointer pretty-prints the entire document; `/a~1b` returns null; `/missing` and invalid JSON give explicit errors. Pointer escaping follows `~0` and `~1`. This parses and displays values; it does not rewrite source JSON or preserve numeric lexemes. |
+| **CSV 数据概览** — check an imported table for missing values and numeric totals | `amounts.csv` contains `name,amount\r\n"a,b",3\r\nc,5\r\nd,\r\n`. Enter its path. | Click CSV 数据概览: 3 records, 2 columns; amount has 1 empty value, minimum 3, maximum 5, sum 8. Quoted commas, newlines and doubled quotes work. Unclosed quotes or inconsistent column counts report errors. Comma separator, first record is header, up to 100 columns and 10000 data records. Numeric totals use JavaScript numbers. |
+
+Create these files with the existing upload/editor flow or `write_text_file`,
+then operate the four new buttons themselves. For each tool also test a missing
+path and a private file owned by another synthetic account: reading must fail.
+A read-only shared file can be analysed, with no write required. Close and reopen
+the panel and the app, then repeat against the same files to verify persistent
+file bytes and fresh analysis. No cached result is used as evidence of success.
+
+### Upstream absence evidence
+
+The comparison is against the complete source archive at the fixed upstream
+commit `eef4b26cb72efaca35d84db32ed43009c715c708`, not the current upstream branch.
+The relevant source and documentation were searched and inspected:
+
+- `src/gui/src/UI/UIWindowItemProperties.js` and
+  `src/gui/src/UI/Dashboard/UIItemPropertiesModal.js` display file metadata,
+  without a content SHA-256 calculator or expected-digest comparison.
+  `src/gui/src/helpers/guiToken.js` hashes authentication claims, and the
+  checksum code in `src/gui/src/helpers.js` handles TAR headers; neither is a
+  user file-verification tool.
+- `src/gui/src/UI/UIItem.js`, `src/gui/src/UI/UIContextMenu.js` and
+  `src/gui/src/UI/Dashboard/ContextMenu/ContextMenu.js` expose file operations,
+  without a two-file text diff viewer. Occurrences of “diff” elsewhere in the
+  UI refer to timing, layout or comments, not content comparison.
+- Those same UI sources and `src/docs/src` have JSON parsing for metadata and
+  API requests, without a local-file JSON validation/JSON Pointer inspection
+  panel. The external app catalogue is not a bundled local implementation.
+- `src/gui/src/services/uploadThumbnails/` generates previews, without a CSV
+  missing-value/distinct-count/numeric-summary inspector. The upstream recipe
+  `src/docs/src/recipes/clean-up-imported-categories.md` uses Papa Parse and AI
+  to normalise category labels; it does not implement this local column audit.
+
+The four tools add file analysis, not aliases for the existing create/write/share
+Actions. Favorites was excluded because `src/gui/src/UI/UIWindow.js` already
+contains a Favorites sidebar. Unit checks can be run with
+`bun test integration/editor/file-tools.test.js`; real runtime acceptance still
+requires operating the buttons with the synthetic files above.
+
 ## Actions (总管)
 
-The app declares three acdev actions (`acde.apps[].actions` in
+The app declares four acdev actions (`acde.apps[].actions` in
 `acde.config.jsonc`). Handlers live in `integration/actions/puter-actions.js`,
 are registered by the trusted GUI preload (`backend/editor-attach.js`) through
 the official `acde:actions` `handle`, and reuse the signed-in GUI's
