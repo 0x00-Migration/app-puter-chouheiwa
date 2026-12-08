@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Pinned official Linux x86_64 1.2.3 distribution; no latest installer.
+# Pinned CES Linux x86_64 1.2.3-ces.7 distribution; no latest installer.
 set -euo pipefail
-version=1.2.3
+version=1.2.3-ces.7
 dest="${ACDEV_INSTALL:-$HOME/.acdev-1.2.3}"
-base="https://pkgs.dopame.ai/acdev/$version"
+base="https://dl.0x00.community/ces/acdev/ces-7"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 cd "$stage"
