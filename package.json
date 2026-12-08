@@ -18,7 +18,7 @@
     "build": "bun run wire && bun run build:gui && bun run build:sdk && bun backend/build-package.js"
   },
   "devDependencies": {
-    "@acde/api": "https://pkgs.dopame.ai/acdev/1.2.3/acde-api-1.2.3.tar.gz"
+    "@acde/api": "file:./.acde-sdk"
   },
   "packageManager": "bun@1.4.5",
   "dependencies": {

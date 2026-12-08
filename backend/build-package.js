@@ -6,7 +6,7 @@ const run = args => {
     if (result.status !== 0) process.exit(result.status ?? 1);
 };
 const version = spawnSync('acdev', ['--version'], { encoding: 'utf8' });
-if (!version.stdout.startsWith('1.2.3\n')) throw new Error('acdev 1.2.3 is required');
+if (!version.stdout.startsWith('1.2.3-ces.7\n')) throw new Error('acdev 1.2.3-ces.7 is required');
 run(['build']);
 const path = '.acde/package.json';
 const manifest = JSON.parse(readFileSync(path, 'utf8'));
